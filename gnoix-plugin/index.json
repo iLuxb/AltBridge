@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:37:08+08:00",
+  "updatedAt": "2026-12-24T17:13:59+08:00",
   "plugins": [
     {
       "id": "app.alxa.spike",
@@ -10,8 +10,8 @@
       "entryClass": "AlxaSpikeEntry",
       "fileSize": 1220712,
       "sha256": "5f115be759e50fc59319672a674f9732e18a358bada8fbc79adfedc74b2a3a1e",
-      "downloadURL": "https://github.com/iLuxb/Alxa/releases/download/plugin-latest/Alxa.gnoixplugin",
-      "updatedAt": "2026-12-24T11:37:08+08:00",
+      "downloadURL": "https://github.com/iLuxb/Alxa-plugin/releases/download/plugin-latest/Alxa.gnoixplugin",
+      "updatedAt": "2026-12-24T17:13:59+08:00",
       "changelog": "1.4.13：首次启动使用引导，介绍功能与支持的链接类型；设置新增使用指南"
     }
   ]
