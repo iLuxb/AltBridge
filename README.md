@@ -1,9 +1,17 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="client/ios/AltBridge/Assets.xcassets/AppIcon.appiconset/icon-dark.png">
+    <img src="client/ios/AltBridge/Assets.xcassets/AppIcon.appiconset/icon-light.png" alt="Alxa 图标" width="128" height="128">
+  </picture>
+</p>
+
 <h1 align="center">Alxa</h1>
 
 <p align="center">
   <a href="https://github.com/iLuxb/Alxa/releases/latest"><img src="https://img.shields.io/github/v/release/iLuxb/Alxa?label=Release&color=blue" alt="最新 Release"></a>
   <img src="https://img.shields.io/badge/Platform-iOS-black?logo=apple&logoColor=white" alt="平台 iOS">
   <img src="https://img.shields.io/badge/iOS-16%2B-007AFF?logo=apple&logoColor=white" alt="支持 iOS 16+">
+  <a href="https://github.com/iLuxb/Alxa/blob/main/LICENSE"><img src="https://img.shields.io/github/license/iLuxb/Alxa?color=green" alt="License"></a>
   <a href="https://github.com/iLuxb/Alxa/releases"><img src="https://img.shields.io/github/downloads/iLuxb/Alxa/total?label=Downloads&color=purple" alt="总下载量"></a>
 </p>
 
@@ -62,23 +70,23 @@ https://raw.githubusercontent.com/iLuxb/Alxa/main/source.json
 匿名拉取限额 60 次/小时，配置拉取 Token 后为 5000 次/小时，未配置时客户端会提示。
 发布自己的源另需发布 Token。两个 Token 都只存设备钥匙串，获取指引在应用内。
 
-## 本仓库
-
-本仓库为分发仓库：官方源、插件源与 Release 包。
-
 ## 仓库结构
 
 ```
+client/ios/            iOS 客户端源码（见 client/ios/README.md）
 source.json            官方源（Actions 自动重建）
 source-config.json     官方源收录清单
 scripts/               官方源生成脚本
 icons/                 官方源图标
 recommendations.json   远程推荐源列表
 featured-sources.json  远程精选源列表
-.github/workflows/     官方源重建（每小时）
-gnoix-plugin/          Gnoix 插件源
+.github/workflows/     iOS 构建（手动）与官方源重建
 ```
 
 ## 相关项目
 
 - [Alxa-docker](https://github.com/iLuxb/Alxa-docker)：常开服务端，自动管理源、IPA 备份、镜像加速（镜像 `iluxb/alxa-server`）。
+
+## 许可证
+
+本项目以 [GNU Affero General Public License v3.0](LICENSE) 开源。

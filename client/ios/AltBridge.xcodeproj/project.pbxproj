@@ -1,0 +1,441 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA10000000000000000000B1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA10000000000000000000F1 /* Assets.xcassets */; };
+		B5250C1755379285353AB72E /* ABAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 822B387DEE6B4FED60679D23 /* ABAppDelegate.m */; };
+		02A44C1186C2E8ED547A2CFE /* ABAppDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 07DA0FEFD6C3D291E084D131 /* ABAppDetailViewController.m */; };
+		D654AF0847BE8D3854C8AC7A /* ABBrowseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 50C890ED2466241637D8B121 /* ABBrowseViewController.m */; };
+		D1E50F61CCFA64D7A38FAE04 /* ABComponents.m in Sources */ = {isa = PBXBuildFile; fileRef = F18C004204D5A5F2C90DE984 /* ABComponents.m */; };
+		6A036547C9280513D03E8ADA /* ABFormViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D78308BC9EC1C327AB6BC2E5 /* ABFormViewController.m */; };
+		763131989B842B897221210D /* ABImageLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 321C9852B91CA16AB1B0F29A /* ABImageLoader.m */; };
+		D661996BC673F0847A42D7A5 /* ABModels.m in Sources */ = {isa = PBXBuildFile; fileRef = 99422BB188AFFB9696456927 /* ABModels.m */; };
+		5385B64C4149333FAE5E3402 /* ABReposViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = DB76F047DF8F739D5B83BF9D /* ABReposViewController.m */; };
+		E8BFCC500DCFC781113E9F0F /* ABSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 7166AD1243EF8FDEF65560A6 /* ABSceneDelegate.m */; };
+		80C1F387BF5AE0D603E9F5B2 /* ABSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AE39B866B2CC6017C41692C4 /* ABSettingsViewController.m */; };
+		D81E925562FD601AE33168D9 /* ABStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 20BE8C7467B748EB96076435 /* ABStore.m */; };
+		AB10CA100000000000000001 /* ABLocalSource.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA100000000000000002 /* ABLocalSource.m */; };
+		AB10CA100000000000000004 /* ABLocalPublish.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA100000000000000005 /* ABLocalPublish.m */; };
+		AB10CA100000000000000007 /* ABMirror.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA100000000000000008 /* ABMirror.m */; };
+		AB10CA10000000000000000A /* ABMarkdown.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA10000000000000000B /* ABMarkdown.m */; };
+		AB10CA110000000000000003 /* ABTranslation.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA110000000000000013 /* ABTranslation.m */; };
+		AB10CA110000000000000002 /* ABConfigBackup.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA110000000000000012 /* ABConfigBackup.m */; };
+		AB10CA120000000000000001 /* ABDiscovery.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA120000000000000011 /* ABDiscovery.m */; };
+		AB10CA130000000000000001 /* ABInbound.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA130000000000000011 /* ABInbound.m */; };
+		AB10CA140000000000000001 /* ABDownloadLibrary.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA140000000000000011 /* ABDownloadLibrary.m */; };
+		AB10CA110000000000000001 /* ABUpdateMonitor.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA110000000000000011 /* ABUpdateMonitor.m */; };
+		997A64E8A62FB713555A0BE7 /* ABTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 6FA29E4CEB876BAB685F46F5 /* ABTheme.m */; };
+		2726C8A3266179D2332BD41A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C7F72229652B693B177610D /* main.m */; };
+		34D1C3918DFA7402EEC1D1FA /* Icon-1024.png in Resources */ = {isa = PBXBuildFile; fileRef = A86C2466A068210FAEB08B1B /* Icon-1024.png */; };
+		DEEC668EB24211F27B543F92 /* Icon-20@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 94B2C7584826C42841CF4703 /* Icon-20@2x.png */; };
+		42DC73C36EA042B17D3F8A3C /* Icon-20@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = C21AB59F6FDE7A46A8E87F8E /* Icon-20@3x.png */; };
+		5F60030BB444FBDB4D32881B /* Icon-29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = F96C32A5B97086DED979303D /* Icon-29@2x.png */; };
+		588A442091148AA78A6732B9 /* Icon-29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = B173EEF6F57E6309010A60F9 /* Icon-29@3x.png */; };
+		F4BCBD16A95D620427C8A69A /* Icon-40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C784B7585E050EBEA0154FC2 /* Icon-40@2x.png */; };
+		AD71A6754595DDC974226613 /* Icon-40@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 66E7FEDA746290BEA17C594D /* Icon-40@3x.png */; };
+		EC1682AF3DFCDEB25474EC72 /* Icon-60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E6623CB069EF87702923DCA2 /* Icon-60@2x.png */; };
+		633666DF0A25B344FE0A93AC /* Icon-60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = C68D262FDB1E6B737F0A89C9 /* Icon-60@3x.png */; };
+		77697FC874D651119715FA18 /* Icon-76@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B65BFD163901EBA6B319280 /* Icon-76@2x.png */; };
+		78DB8D69B23A288D6DA358B9 /* Icon-83.5@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C802ABE188C3D86609DAA098 /* Icon-83.5@2x.png */; };
+		E36E778CC0D8FCDD2A3D9E58 /* AlxaLaunch2.png in Resources */ = {isa = PBXBuildFile; fileRef = FF4C9B516E95BEB98A8AA135 /* AlxaLaunch2.png */; };
+		3033A1F4FE60C7DD02E0231C /* AlxaLaunch2@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 96A62ED9DB5EFD4EF09DBD8D /* AlxaLaunch2@2x.png */; };
+		1E8AD28517A3B229672F7E97 /* AlxaLaunch2@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 67A3BD654B2215F98737D0D4 /* AlxaLaunch2@3x.png */; };
+		64F4AACE53E0884315A11FFE /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 230FBE0AD08C7563FDD16E40 /* Security.framework */; };
+		7F9D11222D8BC257EB47A016 /* SafariServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B40F49CAC71079CF0B390ED0 /* SafariServices.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AA10000000000000000000F1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D2A57DC1D883FD21FB995169 /* AltBridge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AltBridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		822B387DEE6B4FED60679D23 /* ABAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABAppDelegate.m; sourceTree = "<group>"; };
+		07DA0FEFD6C3D291E084D131 /* ABAppDetailViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABAppDetailViewController.m; sourceTree = "<group>"; };
+		50C890ED2466241637D8B121 /* ABBrowseViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABBrowseViewController.m; sourceTree = "<group>"; };
+		F18C004204D5A5F2C90DE984 /* ABComponents.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABComponents.m; sourceTree = "<group>"; };
+		D78308BC9EC1C327AB6BC2E5 /* ABFormViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABFormViewController.m; sourceTree = "<group>"; };
+		321C9852B91CA16AB1B0F29A /* ABImageLoader.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABImageLoader.m; sourceTree = "<group>"; };
+		99422BB188AFFB9696456927 /* ABModels.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABModels.m; sourceTree = "<group>"; };
+		DB76F047DF8F739D5B83BF9D /* ABReposViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABReposViewController.m; sourceTree = "<group>"; };
+		7166AD1243EF8FDEF65560A6 /* ABSceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABSceneDelegate.m; sourceTree = "<group>"; };
+		AE39B866B2CC6017C41692C4 /* ABSettingsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABSettingsViewController.m; sourceTree = "<group>"; };
+		20BE8C7467B748EB96076435 /* ABStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABStore.m; sourceTree = "<group>"; };
+		AB10CA100000000000000002 /* ABLocalSource.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABLocalSource.m; sourceTree = "<group>"; };
+		AB10CA100000000000000003 /* ABLocalSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABLocalSource.h; sourceTree = "<group>"; };
+		AB10CA100000000000000005 /* ABLocalPublish.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABLocalPublish.m; sourceTree = "<group>"; };
+		AB10CA100000000000000006 /* ABLocalPublish.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABLocalPublish.h; sourceTree = "<group>"; };
+		AB10CA100000000000000008 /* ABMirror.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABMirror.m; sourceTree = "<group>"; };
+		AB10CA100000000000000009 /* ABMirror.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABMirror.h; sourceTree = "<group>"; };
+		AB10CA10000000000000000B /* ABMarkdown.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABMarkdown.m; sourceTree = "<group>"; };
+		AB10CA10000000000000000C /* ABMarkdown.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABMarkdown.h; sourceTree = "<group>"; };
+		AB10CA110000000000000013 /* ABTranslation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABTranslation.m; sourceTree = "<group>"; };
+		AB10CA110000000000000023 /* ABTranslation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABTranslation.h; sourceTree = "<group>"; };
+		AB10CA110000000000000012 /* ABConfigBackup.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABConfigBackup.m; sourceTree = "<group>"; };
+		AB10CA110000000000000022 /* ABConfigBackup.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABConfigBackup.h; sourceTree = "<group>"; };
+		AB10CA120000000000000011 /* ABDiscovery.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABDiscovery.m; sourceTree = "<group>"; };
+		AB10CA120000000000000021 /* ABDiscovery.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABDiscovery.h; sourceTree = "<group>"; };
+		AB10CA130000000000000011 /* ABInbound.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABInbound.m; sourceTree = "<group>"; };
+		AB10CA130000000000000021 /* ABInbound.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABInbound.h; sourceTree = "<group>"; };
+		AB10CA140000000000000011 /* ABDownloadLibrary.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABDownloadLibrary.m; sourceTree = "<group>"; };
+		AB10CA140000000000000021 /* ABDownloadLibrary.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABDownloadLibrary.h; sourceTree = "<group>"; };
+		AB10CA110000000000000011 /* ABUpdateMonitor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABUpdateMonitor.m; sourceTree = "<group>"; };
+		AB10CA110000000000000021 /* ABUpdateMonitor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABUpdateMonitor.h; sourceTree = "<group>"; };
+		6FA29E4CEB876BAB685F46F5 /* ABTheme.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ABTheme.m; sourceTree = "<group>"; };
+		6C7F72229652B693B177610D /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		F16F731A18E1E3874446D73B /* ABAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABAppDelegate.h; sourceTree = "<group>"; };
+		B54560B9E490A441E50F62AA /* ABAppDetailViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABAppDetailViewController.h; sourceTree = "<group>"; };
+		A7A9B6F23283B1CB4B5C31AD /* ABBrowseViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABBrowseViewController.h; sourceTree = "<group>"; };
+		B2EF6B52F8AB83709974D077 /* ABComponents.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABComponents.h; sourceTree = "<group>"; };
+		8CFB27AB06819B9F6DDD3E77 /* ABFormViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABFormViewController.h; sourceTree = "<group>"; };
+		DD49D89B7866728195F49964 /* ABImageLoader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABImageLoader.h; sourceTree = "<group>"; };
+		12B959A55371DA1DC412BA14 /* ABModels.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABModels.h; sourceTree = "<group>"; };
+		5B31F031701EDEAE71B89519 /* ABReposViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABReposViewController.h; sourceTree = "<group>"; };
+		3D7E5A6B07B2938351CFC925 /* ABSceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABSceneDelegate.h; sourceTree = "<group>"; };
+		D332057A7DAA6469B8830D13 /* ABSettingsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABSettingsViewController.h; sourceTree = "<group>"; };
+		774BD200ABB5EA6A5B9E7CDB /* ABStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABStore.h; sourceTree = "<group>"; };
+		45DBCCC123FFA6091A0D79F8 /* ABTheme.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABTheme.h; sourceTree = "<group>"; };
+		707A1B8AA6F495C9BF6658C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A86C2466A068210FAEB08B1B /* Icon-1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-1024.png"; sourceTree = "<group>"; };
+		94B2C7584826C42841CF4703 /* Icon-20@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-20@2x.png"; sourceTree = "<group>"; };
+		C21AB59F6FDE7A46A8E87F8E /* Icon-20@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-20@3x.png"; sourceTree = "<group>"; };
+		F96C32A5B97086DED979303D /* Icon-29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-29@2x.png"; sourceTree = "<group>"; };
+		B173EEF6F57E6309010A60F9 /* Icon-29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-29@3x.png"; sourceTree = "<group>"; };
+		C784B7585E050EBEA0154FC2 /* Icon-40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-40@2x.png"; sourceTree = "<group>"; };
+		66E7FEDA746290BEA17C594D /* Icon-40@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-40@3x.png"; sourceTree = "<group>"; };
+		E6623CB069EF87702923DCA2 /* Icon-60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-60@2x.png"; sourceTree = "<group>"; };
+		C68D262FDB1E6B737F0A89C9 /* Icon-60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-60@3x.png"; sourceTree = "<group>"; };
+		9B65BFD163901EBA6B319280 /* Icon-76@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-76@2x.png"; sourceTree = "<group>"; };
+		C802ABE188C3D86609DAA098 /* Icon-83.5@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-83.5@2x.png"; sourceTree = "<group>"; };
+		FF4C9B516E95BEB98A8AA135 /* AlxaLaunch2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AlxaLaunch2.png"; sourceTree = "<group>"; };
+		96A62ED9DB5EFD4EF09DBD8D /* AlxaLaunch2@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AlxaLaunch2@2x.png"; sourceTree = "<group>"; };
+		67A3BD654B2215F98737D0D4 /* AlxaLaunch2@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AlxaLaunch2@3x.png"; sourceTree = "<group>"; };
+		230FBE0AD08C7563FDD16E40 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		B40F49CAC71079CF0B390ED0 /* SafariServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SafariServices.framework; path = System/Library/Frameworks/SafariServices.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DAF6AA633395B1B76148E35B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64F4AACE53E0884315A11FFE /* Security.framework in Frameworks */,
+				7F9D11222D8BC257EB47A016 /* SafariServices.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2B731CEFC6751AAE0EC69B98 = {
+			isa = PBXGroup;
+			children = (
+				20F4BD606C0F6D1645AE4919 /* AltBridge */,
+				17D4474801E7FB00E1C94899 /* Frameworks */,
+				A8CBE22D73EBCC4E5F27B59C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		20F4BD606C0F6D1645AE4919 /* AltBridge */ = {
+			isa = PBXGroup;
+			children = (
+				822B387DEE6B4FED60679D23 /* ABAppDelegate.m */,
+				07DA0FEFD6C3D291E084D131 /* ABAppDetailViewController.m */,
+				50C890ED2466241637D8B121 /* ABBrowseViewController.m */,
+				F18C004204D5A5F2C90DE984 /* ABComponents.m */,
+				D78308BC9EC1C327AB6BC2E5 /* ABFormViewController.m */,
+				321C9852B91CA16AB1B0F29A /* ABImageLoader.m */,
+				99422BB188AFFB9696456927 /* ABModels.m */,
+				DB76F047DF8F739D5B83BF9D /* ABReposViewController.m */,
+				7166AD1243EF8FDEF65560A6 /* ABSceneDelegate.m */,
+				AE39B866B2CC6017C41692C4 /* ABSettingsViewController.m */,
+				20BE8C7467B748EB96076435 /* ABStore.m */,
+				AB10CA100000000000000002 /* ABLocalSource.m */,
+				AB10CA100000000000000003 /* ABLocalSource.h */,
+				AB10CA100000000000000005 /* ABLocalPublish.m */,
+				AB10CA100000000000000006 /* ABLocalPublish.h */,
+				AB10CA100000000000000008 /* ABMirror.m */,
+				AB10CA100000000000000009 /* ABMirror.h */,
+				AB10CA10000000000000000B /* ABMarkdown.m */,
+				AB10CA10000000000000000C /* ABMarkdown.h */,
+				AB10CA110000000000000013 /* ABTranslation.m */,
+				AB10CA110000000000000023 /* ABTranslation.h */,
+				AB10CA110000000000000012 /* ABConfigBackup.m */,
+				AB10CA110000000000000022 /* ABConfigBackup.h */,
+				AB10CA120000000000000011 /* ABDiscovery.m */,
+				AB10CA120000000000000021 /* ABDiscovery.h */,
+				AB10CA130000000000000011 /* ABInbound.m */,
+				AB10CA130000000000000021 /* ABInbound.h */,
+				AB10CA140000000000000011 /* ABDownloadLibrary.m */,
+				AB10CA140000000000000021 /* ABDownloadLibrary.h */,
+				AB10CA110000000000000011 /* ABUpdateMonitor.m */,
+				AB10CA110000000000000021 /* ABUpdateMonitor.h */,
+				6FA29E4CEB876BAB685F46F5 /* ABTheme.m */,
+				6C7F72229652B693B177610D /* main.m */,
+				F16F731A18E1E3874446D73B /* ABAppDelegate.h */,
+				B54560B9E490A441E50F62AA /* ABAppDetailViewController.h */,
+				A7A9B6F23283B1CB4B5C31AD /* ABBrowseViewController.h */,
+				B2EF6B52F8AB83709974D077 /* ABComponents.h */,
+				8CFB27AB06819B9F6DDD3E77 /* ABFormViewController.h */,
+				DD49D89B7866728195F49964 /* ABImageLoader.h */,
+				12B959A55371DA1DC412BA14 /* ABModels.h */,
+				5B31F031701EDEAE71B89519 /* ABReposViewController.h */,
+				3D7E5A6B07B2938351CFC925 /* ABSceneDelegate.h */,
+				D332057A7DAA6469B8830D13 /* ABSettingsViewController.h */,
+				774BD200ABB5EA6A5B9E7CDB /* ABStore.h */,
+				45DBCCC123FFA6091A0D79F8 /* ABTheme.h */,
+				707A1B8AA6F495C9BF6658C2 /* Info.plist */,
+				1C9C704091C8777979FF2771 /* Icons */,
+				AA10000000000000000000F1 /* Assets.xcassets */,
+			);
+			path = AltBridge;
+			sourceTree = "<group>";
+		};
+		1C9C704091C8777979FF2771 /* Icons */ = {
+			isa = PBXGroup;
+			children = (
+				A86C2466A068210FAEB08B1B /* Icon-1024.png */,
+				94B2C7584826C42841CF4703 /* Icon-20@2x.png */,
+				C21AB59F6FDE7A46A8E87F8E /* Icon-20@3x.png */,
+				F96C32A5B97086DED979303D /* Icon-29@2x.png */,
+				B173EEF6F57E6309010A60F9 /* Icon-29@3x.png */,
+				C784B7585E050EBEA0154FC2 /* Icon-40@2x.png */,
+				66E7FEDA746290BEA17C594D /* Icon-40@3x.png */,
+				E6623CB069EF87702923DCA2 /* Icon-60@2x.png */,
+				C68D262FDB1E6B737F0A89C9 /* Icon-60@3x.png */,
+				9B65BFD163901EBA6B319280 /* Icon-76@2x.png */,
+				C802ABE188C3D86609DAA098 /* Icon-83.5@2x.png */,
+				FF4C9B516E95BEB98A8AA135 /* AlxaLaunch2.png */,
+				96A62ED9DB5EFD4EF09DBD8D /* AlxaLaunch2@2x.png */,
+				67A3BD654B2215F98737D0D4 /* AlxaLaunch2@3x.png */,
+			);
+			path = Icons;
+			sourceTree = "<group>";
+		};
+		17D4474801E7FB00E1C94899 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				230FBE0AD08C7563FDD16E40 /* Security.framework */,
+				B40F49CAC71079CF0B390ED0 /* SafariServices.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A8CBE22D73EBCC4E5F27B59C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D2A57DC1D883FD21FB995169 /* AltBridge.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* AltBridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A153A96C3699897E682490A /* Build configuration list for PBXNativeTarget "AltBridge" */;
+			buildPhases = (
+				0F78FE532035D122ED352DBA /* Sources */,
+				DAF6AA633395B1B76148E35B /* Frameworks */,
+				943E4BBD9B51C81965501BA3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AltBridge;
+			productName = AltBridge;
+			productReference = D2A57DC1D883FD21FB995169 /* AltBridge.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 01076EBF22530E406F54B419 /* Build configuration list for PBXProject "AltBridge" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 2B731CEFC6751AAE0EC69B98;
+			productRefGroup = A8CBE22D73EBCC4E5F27B59C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* AltBridge */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		943E4BBD9B51C81965501BA3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				34D1C3918DFA7402EEC1D1FA /* Icon-1024.png in Resources */,
+				DEEC668EB24211F27B543F92 /* Icon-20@2x.png in Resources */,
+				42DC73C36EA042B17D3F8A3C /* Icon-20@3x.png in Resources */,
+				5F60030BB444FBDB4D32881B /* Icon-29@2x.png in Resources */,
+				588A442091148AA78A6732B9 /* Icon-29@3x.png in Resources */,
+				F4BCBD16A95D620427C8A69A /* Icon-40@2x.png in Resources */,
+				AD71A6754595DDC974226613 /* Icon-40@3x.png in Resources */,
+				EC1682AF3DFCDEB25474EC72 /* Icon-60@2x.png in Resources */,
+				633666DF0A25B344FE0A93AC /* Icon-60@3x.png in Resources */,
+				77697FC874D651119715FA18 /* Icon-76@2x.png in Resources */,
+				78DB8D69B23A288D6DA358B9 /* Icon-83.5@2x.png in Resources */,
+				AA10000000000000000000B1 /* Assets.xcassets in Resources */,
+				E36E778CC0D8FCDD2A3D9E58 /* AlxaLaunch2.png in Resources */,
+				3033A1F4FE60C7DD02E0231C /* AlxaLaunch2@2x.png in Resources */,
+				1E8AD28517A3B229672F7E97 /* AlxaLaunch2@3x.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0F78FE532035D122ED352DBA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B5250C1755379285353AB72E /* ABAppDelegate.m in Sources */,
+				02A44C1186C2E8ED547A2CFE /* ABAppDetailViewController.m in Sources */,
+				D654AF0847BE8D3854C8AC7A /* ABBrowseViewController.m in Sources */,
+				D1E50F61CCFA64D7A38FAE04 /* ABComponents.m in Sources */,
+				6A036547C9280513D03E8ADA /* ABFormViewController.m in Sources */,
+				763131989B842B897221210D /* ABImageLoader.m in Sources */,
+				D661996BC673F0847A42D7A5 /* ABModels.m in Sources */,
+				5385B64C4149333FAE5E3402 /* ABReposViewController.m in Sources */,
+				E8BFCC500DCFC781113E9F0F /* ABSceneDelegate.m in Sources */,
+				80C1F387BF5AE0D603E9F5B2 /* ABSettingsViewController.m in Sources */,
+				D81E925562FD601AE33168D9 /* ABStore.m in Sources */,
+				AB10CA100000000000000001 /* ABLocalSource.m in Sources */,
+				AB10CA100000000000000004 /* ABLocalPublish.m in Sources */,
+				AB10CA100000000000000007 /* ABMirror.m in Sources */,
+				AB10CA10000000000000000A /* ABMarkdown.m in Sources */,
+				AB10CA110000000000000003 /* ABTranslation.m in Sources */,
+				AB10CA110000000000000002 /* ABConfigBackup.m in Sources */,
+				AB10CA120000000000000001 /* ABDiscovery.m in Sources */,
+				AB10CA130000000000000001 /* ABInbound.m in Sources */,
+				AB10CA140000000000000001 /* ABDownloadLibrary.m in Sources */,
+				AB10CA110000000000000001 /* ABUpdateMonitor.m in Sources */,
+				997A64E8A62FB713555A0BE7 /* ABTheme.m in Sources */,
+				2726C8A3266179D2332BD41A /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6F0B85FC643AF9C218F627EA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		1B05A9D10F61E514E88AF240 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D87348BDE86A31AE1A1C3907 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AltBridge/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 2.11.6;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_BUNDLE_IDENTIFIER = app.altbridge.client;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		024EEA213129F6CB818D8A64 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AltBridge/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 2.11.6;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_BUNDLE_IDENTIFIER = app.altbridge.client;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		01076EBF22530E406F54B419 /* Build configuration list for PBXProject "AltBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F0B85FC643AF9C218F627EA /* Debug */,
+				1B05A9D10F61E514E88AF240 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A153A96C3699897E682490A /* Build configuration list for PBXNativeTarget "AltBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D87348BDE86A31AE1A1C3907 /* Debug */,
+				024EEA213129F6CB818D8A64 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

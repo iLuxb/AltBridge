@@ -1,0 +1,49 @@
+name: Build iOS IPA
+
+# 开发阶段只手动触发，节省 Actions 额度；正式版由本地构建上传
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: client/ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore icons
+        run: bash ./scripts/restore-icons.sh
+
+      - name: Build (unsigned)
+        run: |
+          xcodebuild -project AltBridge.xcodeproj -scheme AltBridge \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO build
+
+      - name: Package IPA
+        run: |
+          APP=$(find build/DerivedData -name "Alxa.app" -path "*Release-iphoneos*" | head -1)
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" AltBridge/Info.plist)
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          (cd build && zip -qry "Alxa.ipa" Payload)
+          echo "IPA=Alxa.ipa" >> "$GITHUB_ENV"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.IPA }}
+          path: client/ios/build/${{ env.IPA }}
+
+      - name: Release on tag
+        if: startsWith(github.ref, 'refs/tags/ios-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: client/ios/build/${{ env.IPA }}
+          generate_release_notes: true
