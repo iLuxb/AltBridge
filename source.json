@@ -799,6 +799,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.0.19",
+          "buildVersion": "1",
+          "date": "2026-12-24T08:36:10Z",
+          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.19/Erosion_v1.0.19_Bilingual.ipa",
+          "size": 7494917,
+          "sha256": "15ba3749a3cc099bffc78de8c0e224f8e963a15f904987f29e4e0d35578e89d1",
+          "localizedDescription": "## Erosion-CN v1.0.19 (Build 44)\n\n### 更新内容 / What's New\n\n#### 简体中文\n- 修了 `/var/mobile/Library` 本地载体授权的参数格式与快速目录定位，真机实测已打通 `iOS / iPadOS 26.0 - 27.4 beta` 的「液态玻璃与帧率浮窗」及「桌面布局快照」原位读写（[#124](https://github.com/Kianuni/Erosion-CN/issues/124)、[#128](https://github.com/Kianuni/Erosion-CN/issues/128)、[#130](https://github.com/Kianuni/Erosion-CN/issues/130)）。\n- 调整 `/var/mobile/Library` 授权失败路径，跳过无效的 10 秒全盘扫描回退。\n\n#### English\n- Fixed local carrier authorization format and fast directory lookup for `/var/mobile/Library`, enabling in-place read/write in *Glass & Metal HUD* and *Home-Screen Icon Layout Snapshots* across `iOS / iPadOS 26.0 - 27.4 beta` ([#124](https://github.com/Kianuni/Erosion-CN/issues/124), [#128](https://github.com/Kianuni/Erosion-CN/issues/128), [#130](https://github.com/Kianuni/Erosion-CN/issues/130)).\n- Updated `/var/mobile/Library` fallback handling to skip redundant 10-second full-disk scans on failure.\n\n---\n\n### 构建校验 / Build Verification\n- **IPA**: `Erosion_v1.0.19_Bilingual.ipa`\n- **Version**: `1.0.19` (`Build 44`)\n- **Size**: `7494917 bytes`\n- **SHA-256**: `15ba3749a3cc099bffc78de8c0e224f8e963a15f904987f29e4e0d35578e89d1`",
+          "beta": false
+        },
+        {
           "version": "1.0.18",
           "buildVersion": "1",
           "date": "2026-12-24T07:12:16Z",
@@ -1087,16 +1097,6 @@
           "sha256": "5786136470d389c36d8a92e6f4be827d9a0bbae710bbfb887e10ecdcafad5e45",
           "localizedDescription": "## Erosion-CN v0.7.1 更新日志 (Build 13)\n\n### 🐛 修复与清理\n1. **修复 `WorseQuerySwift` 错误码日志被覆盖的问题**：\n   - 当 `worse_query` 返回负错误码（如 `-6`：内核拒绝向 `containermanagerd` 签发非容器路径沙盒扩展令牌）时，保留真实底层原因提示，不再被通用文案覆盖。\n2. **清理不在 `containermanagerd` 容器授权范围内的 `/var/mobile/Library` 入口**：\n   - 移除依赖 `/var/mobile/Library`（传统 `HomeDomain`，仅支持电脑端 `mobilebackup2` 还原写入，不支持手机端 `containermanagerd` 容器逃逸签发令牌）的遗留入口，仅保留 100% 位于容器路径（`/var/containers` 与 `/var/mobile/Containers`）内且经真机验证可用的功能模块。\n\n### 🚀 包含 v0.7.0 全部核心特性\n- **底层槽位与实时生效探针 (`MGInspectorView`)**：三源同屏只读对比（`OriginalGestalt` 原厂备份 vs `com.apple.MobileGestalt.plist` 当前落盘值 vs `MGCopyAnswer` 系统实时生效值）+ 全量 `0..<slotCount` 动态槽位映射表 + 任意 Key 只读探针。\n- **Apple 智能四维激活条件自检与一键补齐 (`AppleIntelligenceCheckupCard`)**：自动诊断地区代码、监管型号、芯片准入与系统实时生效状态，支持一键补齐缺失项，并在原生 AI 机型上自动锁定 `InternalInstall` 互斥开关。\n- **影像与健康进阶能力 (`CacheData` 硬件槽位动态解锁 + 双写同步)**：新增 **混音 (Audio Mix) 摄影风格**、**空间音频录制与 FaceTime 空间音频**、**零快门延迟抓拍 (Responsive Shutter)** 与 **高血压风险通知准入**，内置原生硬件防降级保护锁。",
           "beta": false
-        },
-        {
-          "version": "0.7.0",
-          "buildVersion": "1",
-          "date": "2026-11-10T11:48:48Z",
-          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v0.7.0/Erosion_v0.7.0_zh-Hans.ipa",
-          "size": 5782794,
-          "sha256": "b68670be0f328416435c8cd24b50ea7145499ca7a2559ebb3412d32999096d9a",
-          "localizedDescription": "## Erosion-CN v0.7.0 更新日志 (Build 12)\n\n### 🚀 三大 MobileGestalt 全新能力\n1. **底层槽位与实时生效探针 (`MGInspector`)**：\n   - 支持 **「核心键值实时生效对比」**（三源同屏对比 `OriginalGestalt` 原厂备份 vs `com.apple.MobileGestalt.plist` 当前落盘值 vs `MGCopyAnswer` 系统实时生效值，遵循 `+1 Copy rule` 零内存泄漏）。\n   - 支持 **「全量动态槽位映射表」**（直连 `/usr/lib/libMobileGestalt.dylib` 描述符表，实时枚举 `0..<slotCount` 全部二进制槽位、精确字节偏移、原厂初值与当前缓存字节，含未分配保留槽位识别）。\n   - 支持 **「任意 Key 只读探针」**（内置常用快捷芯片，支持任意混淆哈希或明文键名实时查询）。\n2. **Apple 智能四维激活条件自检与一键补齐 (`AppleIntelligenceCheckupCard`)**：\n   - 自动诊断地区代码 (`h63QSdBCiT/z0WU6rdQv6Q`)、监管型号 (`bZfpdqxzvNvLs+s54+KP5w`)、芯片准入 (`j8/Omm6s1lsmTDFsXjsBfA`) 与系统实时生效状态，未达标时支持 **「一键补齐缺失项」**。\n   - **原生 AI 硬件防呆**：在 iPhone 15 Pro / 16 / 17 / 18 等原生支持端侧智能的机型上自动锁定 `InternalInstall` 伪装开关；还原或关闭地区限制时强制读取 `OriginalGestalt.plist` 原厂 `ProductType`。\n3. **影像与健康进阶能力 (`CacheData` 硬件槽位动态解锁 + 双写同步)**：\n   - 新增 **「混音 (Audio Mix) 摄影风格」**、**「空间音频录制与 FaceTime 空间音频」**、**「零快门延迟抓拍 (Responsive Shutter)」** 与 **「高血压风险通知准入」** 动态二进制槽位解锁。\n   - **原生硬件防降级锁**：原厂槽位值已为 `1` 的本机原生支持项自动显示 **「本机硬件原生支持」** 徽章并锁定开关，严防误操作关闭原厂功能。\n   - **AI 子能力双写同步**：针对包含 `CacheData` 槽位的 AI 与影像键值，写入时同步更新 `CacheExtra` 与 `CacheData` 对应偏移，彻底绕过 `_MGCacheSetValueForKey` 的 `tbnz` 槽位短路。\n\n### 🐛 Bug 修复\n- **修复「状态栏自定义」修改运营商文字报错（`Preferences` 权限受限）**：\n  - 在 iOS 26/27 下，`/private/var/mobile/Library/Preferences` 目录受系统 `cfprefsd` Seatbelt 显式拦截无法直接写入临时文件，而 `/var/mobile/Library/Carrier Bundles/Overlay` 具有完整读写权限。\n  - 现已将运营商覆盖配置写入与 `com.apple.springboard.plist` 解耦并优先执行，修复修改自定义运营商名称时报错中断的问题，同时移除对单个 `.plist` 文件的冗余沙盒扩展调用以节省内核槽位。\n  - 在「状态栏自定义」与「主屏幕与控制中心」页面新增 `Preferences` 目录 Seatbelt 权限实时检测与直观状态横幅。",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -1104,11 +1104,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/kianuni/erosion-cn",
-      "version": "1.0.18",
-      "versionDate": "2026-12-24T07:12:16Z",
-      "versionDescription": "## Erosion-CN v1.0.18 (Build 43)\n\n### 更新内容 / What's New\n\n#### 简体中文\n- 修了 `/var/mobile/Library/Preferences`（液态玻璃与帧率浮窗）及 `/var/mobile/Library/SpringBoard`（桌面布局快照）因相册扩展沙盒限制报 `无法与帮助程序通信` 的问题：参照上游 `jailbreakdotparty/Erosion` 改为使用应用本地载体目录书签置换授权（兼容独立侧载与 `LiveContainer`），并将相册通道收回到仅处理 `Media` 与 `Containers`（[#124](https://github.com/Kianuni/Erosion-CN/issues/124)、[#128](https://github.com/Kianuni/Erosion-CN/issues/128)、[#130](https://github.com/Kianuni/Erosion-CN/issues/130)，感谢 [@yangsijianjian](https://github.com/yangsijianjian)、[@ljlljl0822-netizen](https://github.com/ljlljl0822-netizen)、[@haylnClEL](https://github.com/haylnClEL) 与 [@986138497](https://github.com/986138497) 反馈）。\n- 修了 `iOS 27.3+` 在未勾选「使用证书 Bundle ID」（缺少 `Siri` 权限）时进入修改页，C/ObjC 初始化异常分支对字符串误调 `localizedDescription` 引发的闪退问题（[#126](https://github.com/Kianuni/Erosion-CN/issues/126)，感谢 [@maple1314who](https://github.com/maple1314who) 提供崩溃日志）。\n- 调整 `VoiceShortcuts` 连接中断（`NSCocoaErrorDomain 4097`）为即时唤醒失败并熔断批量容器扫描（退出页面同步自动停扫，不再阻塞 `MobileGestalt` 授权锁），新增针对全能签 / 轻松签 / LCSign 展开 `Bundle Identifier` 勾选「使用证书 Bundle ID」及检查系统「快捷指令」App 的明确弹窗指引（[#129](https://github.com/Kianuni/Erosion-CN/issues/129)、[#124](https://github.com/Kianuni/Erosion-CN/issues/124)，感谢 [@wrzasdE993](https://github.com/wrzasdE993) 与 [@sndjdndi](https://github.com/sndjdndi) 反馈）。\n\n#### English\n- Fixed `Couldn't communicate with a helper application` (`4097`) write failures on `/var/mobile/Library/Preferences` (*Glass & Metal HUD*) and `/var/mobile/Library/SpringBoard` (*Home-Screen Icon Layout Snapshots*) by adopting upstream `jailbreakdotparty/Erosion`'s local carrier-directory bookmark swap for `/var/mobile/Library` (supporting both standalone sideloads and `LiveContainer`) while keeping `PhotosFileProvider` scoped to `Media` and `Containers` ([#124](https://github.com/Kianuni/Erosion-CN/issues/124), [#128](https://github.com/Kianuni/Erosion-CN/issues/128), [#130](https://github.com/Kianuni/Erosion-CN/issues/130)).\n- Fixed an `-[__NSCFString localizedDescription]` crash on `iOS 27.3+` when opening tweak pages without *Use Certificate Bundle ID* / `Siri` entitlement ([#126](https://github.com/Kianuni/Erosion-CN/issues/126), thanks to [@maple1314who](https://github.com/maple1314who) for the crash log).\n- Updated `VoiceShortcuts` `NSCocoaErrorDomain 4097` handling to wake immediately without waiting out 6-second timeouts, circuit-break batch container scans (with `.onDisappear` auto-stop), and display clear guidance to expand `Bundle Identifier` -> enable *Use Certificate Bundle ID* in certificate signers or sideload with SideStore / AltStore / Feather ([#129](https://github.com/Kianuni/Erosion-CN/issues/129), [#124](https://github.com/Kianuni/Erosion-CN/issues/124)).\n\n---\n\n### 构建校验 / Build Verification\n- **IPA**: `Erosion_v1.0.18_Bilingual.ipa`\n- **Version**: `1.0.18` (`Build 43`)\n- **Size**: `7494644 bytes`\n- **SHA-256**: `58c489cc6fb7c63586db8a30673711a1689a2deb2265f0659011f4d947a75108`",
-      "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.18/Erosion_v1.0.18_Bilingual.ipa",
-      "size": 7494644
+      "version": "1.0.19",
+      "versionDate": "2026-12-24T08:36:10Z",
+      "versionDescription": "## Erosion-CN v1.0.19 (Build 44)\n\n### 更新内容 / What's New\n\n#### 简体中文\n- 修了 `/var/mobile/Library` 本地载体授权的参数格式与快速目录定位，真机实测已打通 `iOS / iPadOS 26.0 - 27.4 beta` 的「液态玻璃与帧率浮窗」及「桌面布局快照」原位读写（[#124](https://github.com/Kianuni/Erosion-CN/issues/124)、[#128](https://github.com/Kianuni/Erosion-CN/issues/128)、[#130](https://github.com/Kianuni/Erosion-CN/issues/130)）。\n- 调整 `/var/mobile/Library` 授权失败路径，跳过无效的 10 秒全盘扫描回退。\n\n#### English\n- Fixed local carrier authorization format and fast directory lookup for `/var/mobile/Library`, enabling in-place read/write in *Glass & Metal HUD* and *Home-Screen Icon Layout Snapshots* across `iOS / iPadOS 26.0 - 27.4 beta` ([#124](https://github.com/Kianuni/Erosion-CN/issues/124), [#128](https://github.com/Kianuni/Erosion-CN/issues/128), [#130](https://github.com/Kianuni/Erosion-CN/issues/130)).\n- Updated `/var/mobile/Library` fallback handling to skip redundant 10-second full-disk scans on failure.\n\n---\n\n### 构建校验 / Build Verification\n- **IPA**: `Erosion_v1.0.19_Bilingual.ipa`\n- **Version**: `1.0.19` (`Build 44`)\n- **Size**: `7494917 bytes`\n- **SHA-256**: `15ba3749a3cc099bffc78de8c0e224f8e963a15f904987f29e4e0d35578e89d1`",
+      "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.19/Erosion_v1.0.19_Bilingual.ipa",
+      "size": 7494917
     },
     {
       "name": "Facet",
