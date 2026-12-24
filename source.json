@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.sngxpro3/getipa",
+    "local.pxx917144686/app",
     "local.kianuni/erosion-cn",
-    "local.oilycn/gnoix",
-    "local.coflyn/mori",
-    "local.yangjiiii/blobswap"
+    "local.oilycn/gnoix"
   ],
   "apps": [
     {
@@ -200,6 +200,16 @@
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "3.3.1",
+          "buildVersion": "1",
+          "date": "2026-12-24T08:52:22Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.1/APP_3.3.1.ipa",
+          "size": 70117452,
+          "sha256": "947369803f6e054091e3dcfc159c72c2d038757406b3197599190bb71aac2d54",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e70bd4df-6535-41e5-96d2-13f3b6cef110\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/972dcc4f-c51b-49ba-a971-be2110e05f2e\" />",
+          "beta": false
+        },
         {
           "version": "3.3.0",
           "buildVersion": "1",
@@ -489,16 +499,6 @@
           "sha256": "d23c726733f7cf149dfd2225bf5ac7a930854f26e38926e68d7d5dc357a937ac",
           "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.修复：解压缩增量问题（下载第1个ipa正常，下载第2个出现增量包错误导致失败问题）\r\n2.修改：调整HDR代码\r\n\r\n```",
           "beta": false
-        },
-        {
-          "version": "3.0.1",
-          "buildVersion": "1",
-          "date": "2026-11-30T17:23:42Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.1/APP_3.0.1.ipa",
-          "size": 73405377,
-          "sha256": "6185fd591b7fee04542fc9e5213cbae9f2af33622b5a48384a7654b580420d56",
-          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：HDR色彩\r\n\r\n```\r\n<img width=\"1320\" height=\"973\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6beb3753-8f3a-468b-a21d-7408a4119def\" />\r\n<img width=\"1320\" height=\"1257\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0e4a9f4d-8b66-4cc5-9e6c-11c8ad052dcb\" />",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -506,11 +506,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pxx917144686/app",
-      "version": "3.3.0",
-      "versionDate": "2026-12-22T09:21:21Z",
-      "versionDescription": "```js\r\n\r\n1.修复：修复已知问题\r\n\r\n```",
-      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.0/APP_3.3.0.ipa",
-      "size": 70074513
+      "version": "3.3.1",
+      "versionDate": "2026-12-24T08:52:22Z",
+      "versionDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e70bd4df-6535-41e5-96d2-13f3b6cef110\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/972dcc4f-c51b-49ba-a971-be2110e05f2e\" />",
+      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.1/APP_3.3.1.ipa",
+      "size": 70117452
     },
     {
       "name": "AirBeep",
@@ -1313,6 +1313,26 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.5.9",
+          "buildVersion": "1",
+          "date": "2026-12-24T14:54:28Z",
+          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.9/Getipa-unsigned.ipa",
+          "size": 3355627,
+          "sha256": "5a4323599b7a3e6870bb86450da0ddac0ae04e53e7029b89b18eb327a1a44153",
+          "localizedDescription": "Getipa v1.5.9 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+          "beta": false
+        },
+        {
+          "version": "1.5.8",
+          "buildVersion": "1",
+          "date": "2026-12-24T14:17:33Z",
+          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.8/Getipa-unsigned.ipa",
+          "size": 3286804,
+          "sha256": "394f8e4dfb5a02d2b095b3b002ed46b2845435c58882cec63b7c8bb645dd7c1d",
+          "localizedDescription": "Getipa v1.5.8 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+          "beta": false
+        },
+        {
           "version": "1.5.7",
           "buildVersion": "1",
           "date": "2026-12-20T16:22:45Z",
@@ -1591,26 +1611,6 @@
           "sha256": "7e0848ad9bf7b2b4ff6a8524a5ac588b9f6c8226422555ed6627770573a34fdf",
           "localizedDescription": "Getipa v1.0.7 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
           "beta": false
-        },
-        {
-          "version": "1.0.6",
-          "buildVersion": "1",
-          "date": "2026-12-13T23:54:15Z",
-          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.0.6/Getipa-unsigned.ipa",
-          "size": 881665,
-          "sha256": "2ff2953469cc27f5c832414dbc5df7d901ec2a47dcb53ef1c09a6a15b9c29580",
-          "localizedDescription": "Getipa v1.0.6 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
-          "beta": false
-        },
-        {
-          "version": "1.0.5",
-          "buildVersion": "1",
-          "date": "2026-12-13T12:04:55Z",
-          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.0.5/Getipa-unsigned.ipa",
-          "size": 794245,
-          "sha256": "e22479b5dd35a3992f072f6229e2298c0e48826402f8f6e927ba0557bd119445",
-          "localizedDescription": "Getipa v1.0.5 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -1618,11 +1618,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/sngxpro3/getipa",
-      "version": "1.5.7",
-      "versionDate": "2026-12-20T16:22:45Z",
-      "versionDescription": "Getipa v1.5.7 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
-      "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.7/Getipa-unsigned.ipa",
-      "size": 3251108
+      "version": "1.5.9",
+      "versionDate": "2026-12-24T14:54:28Z",
+      "versionDescription": "Getipa v1.5.9 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+      "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.9/Getipa-unsigned.ipa",
+      "size": 3355627
     },
     {
       "name": "helix",
