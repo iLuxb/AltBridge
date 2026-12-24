@@ -86,6 +86,7 @@ featured-sources.json  远程精选源列表
 ## 相关项目
 
 - [Alxa-docker](https://github.com/iLuxb/Alxa-docker)：常开服务端，自动管理源、IPA 备份、镜像加速（镜像 `iluxb/alxa-server`）。
+- [Alxa-GnoixPlugin](https://github.com/iLuxb/Alxa-GnoixPlugin)：Gnoix 插件 Alxa Store（闭源分发），在 Gnoix 插件源里订阅 `https://raw.githubusercontent.com/iLuxb/Alxa-GnoixPlugin/main/index.json` 即可安装更新。
 
 ## 许可证
 
