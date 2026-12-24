@@ -8,10 +8,10 @@
 <h1 align="center">Alxa</h1>
 
 <p align="center">
-  <a href="https://github.com/iLuxb/Alxa/releases/latest"><img src="https://img.shields.io/github/v/release/iLuxb/Alxa?label=Release&color=blue" alt="最新 Release"></a>
+  <a href="https://github.com/iLuxb/Alxa/releases/latest"><img src="https://img.shields.io/github/v/release/iLuxb/Alxa?filter=ios-v*&label=Release&color=blue" alt="最新 Release"></a>
   <img src="https://img.shields.io/badge/Platform-iOS-black?logo=apple&logoColor=white" alt="平台 iOS">
   <img src="https://img.shields.io/badge/iOS-16%2B-007AFF?logo=apple&logoColor=white" alt="支持 iOS 16+">
-  <a href="https://github.com/iLuxb/Alxa/blob/main/LICENSE"><img src="https://img.shields.io/github/license/iLuxb/Alxa?color=green" alt="License"></a>
+  <a href="https://github.com/iLuxb/Alxa/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg" alt="License: AGPL v3"></a>
   <a href="https://github.com/iLuxb/Alxa/releases"><img src="https://img.shields.io/github/downloads/iLuxb/Alxa/total?label=Downloads&color=purple" alt="总下载量"></a>
 </p>
 
@@ -25,7 +25,7 @@
 
 ## 下载
 
-[下载最新版 Alxa.ipa](https://github.com/iLuxb/Alxa/releases/latest/download/Alxa.ipa)
+[下载最新版 Alxa.ipa](https://github.com/iLuxb/Alxa/releases/download/ios-v2.12.9/Alxa.ipa)
 （未签名，用 SideStore / AltStore / Gnoix 等自签工具重签安装；只保留最新版）
 
 ## 官方源
