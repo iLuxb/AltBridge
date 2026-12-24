@@ -21,7 +21,7 @@
       "developerName": "iLuxb",
       "subtitle": "Alxa：iOS 应用源商店，订阅别人的源逛商店，追踪 GitHub Release 更新，也能生成自己的源",
       "localizedDescription": "Alxa：iOS 应用源商店，订阅别人的源逛商店，追踪 GitHub Release 更新，也能生成自己的源",
-      "iconURL": "https://raw.githubusercontent.com/iLuxb/Alxa/main/client/ios/Alxa/Assets.xcassets/AppIcon.appiconset/icon-light.png",
+      "iconURL": "https://raw.githubusercontent.com/iLuxb/Alxa/main/client/ios/AltBridge/Assets.xcassets/AppIcon.appiconset/icon-light.png",
       "tintColor": "1F6FEB",
       "category": "developer",
       "versions": [
