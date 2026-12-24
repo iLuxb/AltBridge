@@ -1,0 +1,57 @@
+name: Update Source
+
+on:
+  push:
+    # 只认 main 分支推送：tag 推送不评估 paths 过滤，会与 release 事件重复触发并竞态
+    branches: [main]
+    paths:
+      - "source-config.json"
+      - "scripts/build-source.mjs"
+      # 自愈：外部发布覆盖 source.json 时立即重建成标准版（bot 自身提交不触发 workflow，不会循环）
+      - "source.json"
+  release:
+    types: [published]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-source
+  cancel-in-progress: false
+
+jobs:
+  update-source:
+    runs-on: ubuntu-latest
+    steps:
+      # release 事件默认检出 tag，必须显式检出 main 才能提交回 main
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install librsvg (compose .icon icons)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+
+      - name: Build source.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-source.mjs
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- source.json icons/ && [ -z "$(git status --porcelain -- icons/)" ]; then
+            echo "source.json unchanged, nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json icons/
+          git commit -m "source: auto update"
+          # 构建期间 main 可能已被其他提交推进，先 rebase 再推，避免竞态失败
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            echo "push race, retry $i"
+            sleep 5
+          done

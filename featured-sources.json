@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "updated": "2026-12-21",
+  "sources": [
+    {
+      "name": "Alxa 官方源",
+      "desc": "Alxa 官方应用源",
+      "url": "https://raw.githubusercontent.com/iLuxb/Alxa/main/source.json"
+    },
+    {
+      "name": "AltStore 官方源",
+      "desc": "AltStore / Delta 等官方应用",
+      "url": "https://apps.altstore.io"
+    },
+    {
+      "name": "SideStore 官方源",
+      "desc": "SideStore 官方应用",
+      "url": "https://apps.sidestore.io"
+    },
+    {
+      "name": "Provenance",
+      "desc": "多平台游戏模拟器",
+      "url": "https://provenance-emu.com/apps.json"
+    },
+    {
+      "name": "OatmealDome",
+      "desc": "DolphiniOS（GameCube / Wii 模拟器）",
+      "url": "https://altstore.oatmealdome.me"
+    },
+    {
+      "name": "AltGallery",
+      "desc": "GitHub 开源应用精选合集",
+      "url": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/all-apps.json"
+    },
+    {
+      "name": "UTM",
+      "desc": "iOS 虚拟机（UTM / UTM SE）",
+      "url": "https://alt.getutm.app"
+    },
+    {
+      "name": "SideStore 精选",
+      "desc": "SideStore 团队精选应用",
+      "url": "https://community-apps.sidestore.io/sidecommunity.json"
+    },
+    {
+      "name": "iSH",
+      "desc": "iOS 上的 Linux Shell",
+      "url": "https://ish.app/altstore.json"
+    },
+    {
+      "name": "Aidoku",
+      "desc": "开源漫画阅读器",
+      "url": "https://raw.githubusercontent.com/Aidoku/Aidoku/altstore/apps.json"
+    }
+  ]
+}

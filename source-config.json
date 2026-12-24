@@ -1,0 +1,58 @@
+{
+  "configVersion" : 1,
+  "curated" : [
+    {
+      "bundleIdentifier" : "com.mengangs.Cloudn",
+      "sourceURL" : "https:\/\/raw.githubusercontent.com\/iluxb\/alxa\/main\/source.json"
+    },
+    {
+      "bundleIdentifier" : "com.ios151.one",
+      "sourceURL" : "https:\/\/raw.githubusercontent.com\/iluxb\/alxa\/main\/source.json"
+    },
+    {
+      "bundleIdentifier" : "cz.kolbi.wqfiles",
+      "sourceURL" : "https:\/\/raw.githubusercontent.com\/iluxb\/alxa\/main\/source.json"
+    },
+    {
+      "bundleIdentifier" : "com.imxieyi.andarium",
+      "sourceURL" : "https:\/\/raw.githubusercontent.com\/imxieyi\/Kernarium\/main\/sideload\/source.json"
+    }
+  ],
+  "description" : "由 Alxa 生成发布：把收录仓库的 GitHub Release 应用整理成 AltStore \/ SideStore 订阅源。",
+  "headerURL" : "https:\/\/raw.githubusercontent.com\/iLuxb\/Alxa\/main\/source-header.png",
+  "iconURL" : "https:\/\/raw.githubusercontent.com\/iLuxb\/Alxa\/main\/client\/ios\/AltBridge\/Assets.xcassets\/AppIcon.appiconset\/icon-light.png",
+  "identifier" : "app.altbridge.local.af3ca5d9-fe8c-4f42-8d22-1b50cef1e0ab",
+  "name" : "Alxa",
+  "repos" : [
+    "iLuxb\/Alxa",
+    "iskyjie\/alohamusic",
+    "soci-art\/3ufpsync-ios",
+    "pxx917144686\/app",
+    "linkpass888\/airbeep",
+    "iiranlin\/catloc",
+    "wow-caicai\/coda",
+    "kianuni\/erosion-cn",
+    "huami1314\/facet",
+    "sngxpro3\/getipa",
+    "e5n97\/helix",
+    "naivetomcat\/hotcards",
+    "linkpass888\/fila",
+    "mengangs\/ipadn",
+    "copymuse\/ireloc",
+    "d1ngtalk\/iap2loc",
+    "yangjiiii\/blobswap",
+    "resistanceto\/miniwatts",
+    "abooodix0\/sysmetricmeasurement",
+    "coflyn\/mori",
+    "linkpass888\/placard",
+    "huami1314\/wclab",
+    "gideonsenku\/relay",
+    "suversal\/wrappin",
+    "zxfccmm4\/tamio",
+    "oilycn\/gnoix",
+    "huami1314\/gestaltx"
+  ],
+  "subtitle" : "由 Alxa 生成发布",
+  "tintColor" : "1F6FEB",
+  "website" : "https:\/\/alxa-store.pages.dev"
+}

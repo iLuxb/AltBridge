@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "updated": "2026-12-20",
+  "apps": [
+    {
+      "repo": "soci-art/3uFPSync-iOS",
+      "name": "3uFPSync-iOS",
+      "desc": "移植上游3uFPSync项目，可以在iOS上永久性安装LocalDevVPN，内置回环，安装的时候需要WIFI，连接内置…",
+      "iconURL": "https://raw.githubusercontent.com/soci-art/3uFPSync-iOS/main/FPSync/Assets.xcassets/AppIcon.appiconset/icon-light.png"
+    },
+    {
+      "repo": "LinkPass888/AirBeep",
+      "name": "AirBeep",
+      "desc": "",
+      "iconURL": "https://raw.githubusercontent.com/LinkPass888/AirBeep/main/airbeep/Assets.xcassets/AppIcon.appiconset/icon-light.png"
+    },
+    {
+      "repo": "pxx917144686/APP",
+      "name": "APP",
+      "desc": "",
+      "iconURL": "https://raw.githubusercontent.com/pxx917144686/APP/main/APP/Resources/Assets.xcassets/AppIcon.appiconset/1024.png"
+    },
+    {
+      "repo": "iiranlin/CatLoc",
+      "name": "CatLoc",
+      "desc": "",
+      "iconURL": "https://raw.githubusercontent.com/iiranlin/CatLoc/main/Resources/Assets.xcassets/AppIcon.appiconset/CatLoc.png"
+    },
+    {
+      "repo": "Wow-CaiCai/Coda",
+      "name": "Coda",
+      "desc": "",
+      "iconURL": "https://raw.githubusercontent.com/Wow-CaiCai/Coda/main/docs/assets/icon.png"
+    },
+    {
+      "repo": "Kianuni/Erosion-CN",
+      "name": "Erosion",
+      "desc": "iOS / iPadOS 国行 Apple 智能、eSIM 与 MobileGestalt 系统配置工具箱（中英双语…",
+      "iconURL": "https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/PreviewIcon.png"
+    },
+    {
+      "repo": "huami1314/Facet",
+      "name": "Facet",
+      "desc": "iOS Wallet card face, status bar & system customization…",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/Facet/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+    },
+    {
+      "repo": "LinkPass888/Fila",
+      "name": "Fila",
+      "desc": "",
+      "iconURL": "https://raw.githubusercontent.com/LinkPass888/Fila/main/Documentation/Site/icon.png"
+    },
+    {
+      "repo": "sngxpro3/Getipa",
+      "name": "Getipa",
+      "desc": "Getipa — iOS IPA 商店客户端：浏览 GitHub Release 中的 IPA，一键转入 LCSign…",
+      "iconURL": "https://raw.githubusercontent.com/sngxpro3/Getipa/main/Getipa/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+    },
+    {
+      "repo": "E5N97/helix",
+      "name": "Helix",
+      "desc": "A console-style home for the iOS games and apps you run on…",
+      "iconURL": "https://raw.githubusercontent.com/E5N97/helix/main/docs/icon.png"
+    },
+    {
+      "repo": "NaiveTomcat/HotCards",
+      "name": "HotCards",
+      "desc": "",
+      "iconURL": "https://avatars.githubusercontent.com/NaiveTomcat"
+    },
+    {
+      "repo": "YangJiiii/blobswap",
+      "name": "hotd0g",
+      "desc": "",
+      "iconURL": "https://avatars.githubusercontent.com/YangJiiii"
+    },
+    {
+      "repo": "D1ngtalk/iap2loc",
+      "name": "iap2loc",
+      "desc": "A cross-platform iOS location changer client. 跨平台 iOS…",
+      "iconURL": "https://raw.githubusercontent.com/D1ngtalk/iap2loc/main/ios/iap2loc/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+    },
+    {
+      "repo": "mengangs/ipadn",
+      "name": "iPadn",
+      "desc": "iOS App Store IPA downloader & installer (GPL-2.0). Public…",
+      "iconURL": "https://raw.githubusercontent.com/mengangs/ipadn/main/iPadn-iOS/iPadn/Resources/Assets.xcassets/AppIconFlatDark.appiconset/icon-1024.png"
+    },
+    {
+      "repo": "copymuse/iReloc",
+      "name": "iReloc",
+      "desc": "",
+      "iconURL": "https://raw.githubusercontent.com/copymuse/iReloc/main/iReloc/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024-appleMapsLight.png"
+    },
+    {
+      "repo": "123huaiyy/LiveContainer-Ultimate",
+      "name": "LiveContainer",
+      "desc": "LiveContainer 3.8.14 + 补丁版 SideStore 0.7.0 + 内置 StikDebug…",
+      "iconURL": "https://raw.githubusercontent.com/123huaiyy/LiveContainer-Ultimate/main/LiveContainer/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png"
+    },
+    {
+      "repo": "abooodix0/SysMetricMeasurement",
+      "name": "MeasurementPoC",
+      "desc": "CocoaTop-inspired iOS process monitor with live CPU and RAM…",
+      "iconURL": "https://raw.githubusercontent.com/abooodix0/SysMetricMeasurement/main/MetricMeasurementiOSPoC/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+    },
+    {
+      "repo": "ResistanceTo/MiniWatts",
+      "name": "MiniWatts",
+      "desc": "An iPhone battery, charging and thermal instrument built on…",
+      "iconURL": "https://raw.githubusercontent.com/ResistanceTo/MiniWatts/master/docs/icon.png"
+    },
+    {
+      "repo": "coflyn/Mori",
+      "name": "Mori",
+      "desc": "Client-side media downloader App and CLI built with…",
+      "iconURL": "https://raw.githubusercontent.com/coflyn/Mori/main/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512%402x.png"
+    },
+    {
+      "repo": "LinkPass888/placard",
+      "name": "Placard",
+      "desc": "PosterBoard wallpapers for iOS 18+, with hotd0g and…",
+      "iconURL": "https://raw.githubusercontent.com/LinkPass888/placard/main/docs/images/app-icon.png"
+    },
+    {
+      "repo": "gideonsenku/Relay",
+      "name": "Relay",
+      "desc": "",
+      "iconURL": "https://raw.githubusercontent.com/gideonsenku/Relay/main/Relay/Assets.xcassets/AppIcon-LightOnly.appiconset/01.png"
+    },
+    {
+      "repo": "zxfccmm4/tamio",
+      "name": "Tamio",
+      "desc": "Native iOS/iPadOS & macOS SSH client with Ghostty terminal…",
+      "iconURL": "https://raw.githubusercontent.com/zxfccmm4/tamio/main/website/public/icon.png"
+    },
+    {
+      "repo": "huami1314/WCLab",
+      "name": "WCLab",
+      "desc": "",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+    },
+    {
+      "repo": "suversal/WrapPin",
+      "name": "WrapPin",
+      "desc": "",
+      "iconURL": "https://raw.githubusercontent.com/suversal/WrapPin/main/WrapPin/Resources/Assets.xcassets/AppIcon.appiconset/WrapPin-AppIcon-Light.png"
+    }
+  ]
+}
