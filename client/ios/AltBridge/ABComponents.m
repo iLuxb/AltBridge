@@ -2144,6 +2144,60 @@ didCompleteWithError:(NSError *)error {
             if (item) {
                 [weakSelf deleteRecordForKey:context.key];
                 UIViewController *vc = context.viewController;
+                // IPA 预检：包内版本与标注不一致 / 解析不到 / 最低系统高于当前
+                // 才弹窗，一致静默直通（与插件 1.4.23 同口径）
+                NSMutableArray<NSString *> *warnings = [NSMutableArray array];
+                NSString *expectedVer = ABCleanVersionString(context.version);
+                NSString *actualVer = ABCleanVersionString(item.version);
+                if (expectedVer.length > 0 && actualVer.length > 0 &&
+                    ![expectedVer isEqualToString:actualVer])
+                    [warnings addObject:[NSString stringWithFormat:
+                        @"标注版本 v%@，包内实际 v%@", expectedVer, actualVer]];
+                if (item.bundleIdentifier.length == 0)
+                    [warnings addObject:@"无法解析包内信息，文件可能不完整"];
+                if (item.minimumOSVersion.length > 0 &&
+                    [item.minimumOSVersion compare:UIDevice.currentDevice.systemVersion
+                        options:NSNumericSearch] == NSOrderedDescending)
+                    [warnings addObject:[NSString stringWithFormat:
+                        @"需要 iOS %@ 或更高版本（当前 %@）",
+                        item.minimumOSVersion, UIDevice.currentDevice.systemVersion]];
+                if (warnings.count > 0 && vc && !context.quiet) {
+                    UIAlertController *alert = [UIAlertController
+                        alertControllerWithTitle:@"安装前预检"
+                        message:[warnings componentsJoinedByString:@"\n"]
+                        preferredStyle:UIAlertControllerStyleAlert];
+                    [alert addAction:[UIAlertAction actionWithTitle:@"仍要继续"
+                        style:UIAlertActionStyleDefault
+                        handler:^(UIAlertAction *_) {
+                            if (context.completion) {
+                                context.completion(item, nil); return;
+                            }
+                            if (!context.shareAfterDownload) {
+                                [ABToast show:@"已下载到本地，可在「我的 → 已下载」查看"
+                                        inView:vc.view];
+                                return;
+                            }
+                            UIActivityViewController *share =
+                                [[UIActivityViewController alloc]
+                                    initWithActivityItems:
+                                        @[[NSURL fileURLWithPath:item.filePath]]
+                                    applicationActivities:nil];
+                            share.popoverPresentationController.sourceView = vc.view;
+                            share.popoverPresentationController.sourceRect = CGRectMake(
+                                CGRectGetMidX(vc.view.bounds),
+                                CGRectGetMidY(vc.view.bounds), 1, 1);
+                            [vc presentViewController:share animated:YES completion:nil];
+                        }]];
+                    [alert addAction:[UIAlertAction actionWithTitle:@"取消并删除"
+                        style:UIAlertActionStyleDestructive
+                        handler:^(UIAlertAction *_) {
+                            [ABDownloadLibrary deleteItem:item];
+                            if (context.completion)
+                                context.completion(nil, @"预检取消，已删除下载文件");
+                        }]];
+                    [vc presentViewController:alert animated:YES completion:nil];
+                    return;
+                }
                 if (vc) [ABTheme successHaptic];
                 if (context.completion) { context.completion(item, nil); return; }
                 if (!vc) return;
