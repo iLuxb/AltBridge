@@ -31,17 +31,6 @@
 		AB10CA110000000000000001 /* ABUpdateMonitor.m in Sources */ = {isa = PBXBuildFile; fileRef = AB10CA110000000000000011 /* ABUpdateMonitor.m */; };
 		997A64E8A62FB713555A0BE7 /* ABTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 6FA29E4CEB876BAB685F46F5 /* ABTheme.m */; };
 		2726C8A3266179D2332BD41A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C7F72229652B693B177610D /* main.m */; };
-		34D1C3918DFA7402EEC1D1FA /* Icon-1024.png in Resources */ = {isa = PBXBuildFile; fileRef = A86C2466A068210FAEB08B1B /* Icon-1024.png */; };
-		DEEC668EB24211F27B543F92 /* Icon-20@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 94B2C7584826C42841CF4703 /* Icon-20@2x.png */; };
-		42DC73C36EA042B17D3F8A3C /* Icon-20@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = C21AB59F6FDE7A46A8E87F8E /* Icon-20@3x.png */; };
-		5F60030BB444FBDB4D32881B /* Icon-29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = F96C32A5B97086DED979303D /* Icon-29@2x.png */; };
-		588A442091148AA78A6732B9 /* Icon-29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = B173EEF6F57E6309010A60F9 /* Icon-29@3x.png */; };
-		F4BCBD16A95D620427C8A69A /* Icon-40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C784B7585E050EBEA0154FC2 /* Icon-40@2x.png */; };
-		AD71A6754595DDC974226613 /* Icon-40@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 66E7FEDA746290BEA17C594D /* Icon-40@3x.png */; };
-		EC1682AF3DFCDEB25474EC72 /* Icon-60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E6623CB069EF87702923DCA2 /* Icon-60@2x.png */; };
-		633666DF0A25B344FE0A93AC /* Icon-60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = C68D262FDB1E6B737F0A89C9 /* Icon-60@3x.png */; };
-		77697FC874D651119715FA18 /* Icon-76@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B65BFD163901EBA6B319280 /* Icon-76@2x.png */; };
-		78DB8D69B23A288D6DA358B9 /* Icon-83.5@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C802ABE188C3D86609DAA098 /* Icon-83.5@2x.png */; };
 		E36E778CC0D8FCDD2A3D9E58 /* AlxaLaunch2.png in Resources */ = {isa = PBXBuildFile; fileRef = FF4C9B516E95BEB98A8AA135 /* AlxaLaunch2.png */; };
 		3033A1F4FE60C7DD02E0231C /* AlxaLaunch2@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 96A62ED9DB5EFD4EF09DBD8D /* AlxaLaunch2@2x.png */; };
 		1E8AD28517A3B229672F7E97 /* AlxaLaunch2@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 67A3BD654B2215F98737D0D4 /* AlxaLaunch2@3x.png */; };
@@ -98,17 +87,6 @@
 		774BD200ABB5EA6A5B9E7CDB /* ABStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABStore.h; sourceTree = "<group>"; };
 		45DBCCC123FFA6091A0D79F8 /* ABTheme.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ABTheme.h; sourceTree = "<group>"; };
 		707A1B8AA6F495C9BF6658C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A86C2466A068210FAEB08B1B /* Icon-1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-1024.png"; sourceTree = "<group>"; };
-		94B2C7584826C42841CF4703 /* Icon-20@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-20@2x.png"; sourceTree = "<group>"; };
-		C21AB59F6FDE7A46A8E87F8E /* Icon-20@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-20@3x.png"; sourceTree = "<group>"; };
-		F96C32A5B97086DED979303D /* Icon-29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-29@2x.png"; sourceTree = "<group>"; };
-		B173EEF6F57E6309010A60F9 /* Icon-29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-29@3x.png"; sourceTree = "<group>"; };
-		C784B7585E050EBEA0154FC2 /* Icon-40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-40@2x.png"; sourceTree = "<group>"; };
-		66E7FEDA746290BEA17C594D /* Icon-40@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-40@3x.png"; sourceTree = "<group>"; };
-		E6623CB069EF87702923DCA2 /* Icon-60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-60@2x.png"; sourceTree = "<group>"; };
-		C68D262FDB1E6B737F0A89C9 /* Icon-60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-60@3x.png"; sourceTree = "<group>"; };
-		9B65BFD163901EBA6B319280 /* Icon-76@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-76@2x.png"; sourceTree = "<group>"; };
-		C802ABE188C3D86609DAA098 /* Icon-83.5@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-83.5@2x.png"; sourceTree = "<group>"; };
 		FF4C9B516E95BEB98A8AA135 /* AlxaLaunch2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AlxaLaunch2.png"; sourceTree = "<group>"; };
 		96A62ED9DB5EFD4EF09DBD8D /* AlxaLaunch2@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AlxaLaunch2@2x.png"; sourceTree = "<group>"; };
 		67A3BD654B2215F98737D0D4 /* AlxaLaunch2@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AlxaLaunch2@3x.png"; sourceTree = "<group>"; };
@@ -196,17 +174,6 @@
 		1C9C704091C8777979FF2771 /* Icons */ = {
 			isa = PBXGroup;
 			children = (
-				A86C2466A068210FAEB08B1B /* Icon-1024.png */,
-				94B2C7584826C42841CF4703 /* Icon-20@2x.png */,
-				C21AB59F6FDE7A46A8E87F8E /* Icon-20@3x.png */,
-				F96C32A5B97086DED979303D /* Icon-29@2x.png */,
-				B173EEF6F57E6309010A60F9 /* Icon-29@3x.png */,
-				C784B7585E050EBEA0154FC2 /* Icon-40@2x.png */,
-				66E7FEDA746290BEA17C594D /* Icon-40@3x.png */,
-				E6623CB069EF87702923DCA2 /* Icon-60@2x.png */,
-				C68D262FDB1E6B737F0A89C9 /* Icon-60@3x.png */,
-				9B65BFD163901EBA6B319280 /* Icon-76@2x.png */,
-				C802ABE188C3D86609DAA098 /* Icon-83.5@2x.png */,
 				FF4C9B516E95BEB98A8AA135 /* AlxaLaunch2.png */,
 				96A62ED9DB5EFD4EF09DBD8D /* AlxaLaunch2@2x.png */,
 				67A3BD654B2215F98737D0D4 /* AlxaLaunch2@3x.png */,
@@ -289,17 +256,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				34D1C3918DFA7402EEC1D1FA /* Icon-1024.png in Resources */,
-				DEEC668EB24211F27B543F92 /* Icon-20@2x.png in Resources */,
-				42DC73C36EA042B17D3F8A3C /* Icon-20@3x.png in Resources */,
-				5F60030BB444FBDB4D32881B /* Icon-29@2x.png in Resources */,
-				588A442091148AA78A6732B9 /* Icon-29@3x.png in Resources */,
-				F4BCBD16A95D620427C8A69A /* Icon-40@2x.png in Resources */,
-				AD71A6754595DDC974226613 /* Icon-40@3x.png in Resources */,
-				EC1682AF3DFCDEB25474EC72 /* Icon-60@2x.png in Resources */,
-				633666DF0A25B344FE0A93AC /* Icon-60@3x.png in Resources */,
-				77697FC874D651119715FA18 /* Icon-76@2x.png in Resources */,
-				78DB8D69B23A288D6DA358B9 /* Icon-83.5@2x.png in Resources */,
 				AA10000000000000000000B1 /* Assets.xcassets in Resources */,
 				E36E778CC0D8FCDD2A3D9E58 /* AlxaLaunch2.png in Resources */,
 				3033A1F4FE60C7DD02E0231C /* AlxaLaunch2@2x.png in Resources */,
