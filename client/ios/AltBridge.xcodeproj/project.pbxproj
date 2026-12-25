@@ -393,7 +393,7 @@
 				MARKETING_VERSION = 2.11.6;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				PRODUCT_BUNDLE_IDENTIFIER = app.altbridge.client;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Alxa;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -409,7 +409,7 @@
 				MARKETING_VERSION = 2.11.6;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				PRODUCT_BUNDLE_IDENTIFIER = app.altbridge.client;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Alxa;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
