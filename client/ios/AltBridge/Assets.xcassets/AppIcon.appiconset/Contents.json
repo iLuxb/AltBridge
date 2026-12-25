@@ -10,18 +10,6 @@
       "appearances": [
         {
           "appearance": "luminosity",
-          "value": "dark"
-        }
-      ],
-      "filename": "icon-dark.png",
-      "idiom": "iphone",
-      "scale": "1x",
-      "size": "1024x1024"
-    },
-    {
-      "appearances": [
-        {
-          "appearance": "luminosity",
           "value": "tinted"
         }
       ],
@@ -40,18 +28,6 @@
       "appearances": [
         {
           "appearance": "luminosity",
-          "value": "dark"
-        }
-      ],
-      "filename": "icon-dark.png",
-      "idiom": "ipad",
-      "scale": "1x",
-      "size": "1024x1024"
-    },
-    {
-      "appearances": [
-        {
-          "appearance": "luminosity",
           "value": "tinted"
         }
       ],
@@ -62,18 +38,6 @@
     },
     {
       "filename": "icon-light.png",
-      "idiom": "ios-marketing",
-      "scale": "1x",
-      "size": "1024x1024"
-    },
-    {
-      "appearances": [
-        {
-          "appearance": "luminosity",
-          "value": "dark"
-        }
-      ],
-      "filename": "icon-dark.png",
       "idiom": "ios-marketing",
       "scale": "1x",
       "size": "1024x1024"
