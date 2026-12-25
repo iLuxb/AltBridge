@@ -64,6 +64,25 @@ typedef NS_ENUM(NSInteger, ABInboundKind) {
         }
         return ABInboundKindWebpage;
     }
+    // 已知 forge / release 形态：codeberg.org 与 /releases 路径的 owner/repo
+    if (isHTTP && ![path hasSuffix:@".json"]) {
+        NSMutableArray *clean = [NSMutableArray array];
+        for (NSString *s in [url.path componentsSeparatedByString:@"/"])
+            if (s.length) [clean addObject:s];
+        BOOL knownForge = [@[@"codeberg.org", @"gitea.com", @"git.sr.ht"]
+            containsObject:url.host.lowercaseString ?: @""];
+        BOOL releasePath = clean.count >= 3 &&
+            ([[(NSString *)clean[2] lowercaseString] isEqualToString:@"releases"] ||
+             [[(NSString *)clean[2] lowercaseString] isEqualToString:@"src"]);
+        if ((knownForge && clean.count >= 2) || releasePath) {
+            NSString *repo = clean[1];
+            if ([repo.lowercaseString hasSuffix:@".git"])
+                repo = [repo substringToIndex:repo.length - 4];
+            if (out) *out = [NSString stringWithFormat:@"https://%@/%@/%@",
+                url.host.lowercaseString, clean[0], repo];
+            return ABInboundKindRepo;
+        }
+    }
     if (isHTTP) {
         // 源地址特征：.json 结尾或已知源域名；其余先当网页嗅探，
         // 嗅探时若内容本身是源 JSON 会再识别。
