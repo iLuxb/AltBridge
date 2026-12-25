@@ -59,6 +59,14 @@ NS_ASSUME_NONNULL_BEGIN
 /// 移除精选引用；不存在返回 NO
 - (BOOL)removeCuratedApp:(ABSourceApp *)app feedURL:(nullable NSString *)feedURL;
 - (BOOL)removeCuratedRef:(NSDictionary *)ref;
+/// 资产变体锁定：键为仓库标识/bundleId 小写，值为 glob pattern
+/// （数字段已换 *，如 App-*-unsigned.ipa）；nil 表示自动选择。
++ (nullable NSString *)assetPatternForKey:(nullable NSString *)key;
++ (void)setAssetPattern:(nullable NSString *)pattern forKey:(nullable NSString *)key;
+/// 由资产名派生 pattern：连续数字段换成 *
++ (NSString *)derivedAssetPatternForName:(NSString *)name;
+/// glob 匹配（* 通配，大小写不敏感）
++ (BOOL)assetPattern:(NSString *)pattern matchesName:(NSString *)name;
 @property (nonatomic, copy, nullable) NSString *githubToken;
 /// 发布 Token（独立于拉取用 Token），只存钥匙串
 @property (nonatomic, copy, nullable) NSString *publishToken;
