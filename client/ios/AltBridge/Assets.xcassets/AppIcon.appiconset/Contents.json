@@ -2,21 +2,21 @@
   "images": [
     {
       "filename": "icon-light.png",
-      "idiom": "iphone",
-      "scale": "1x",
+      "idiom": "universal",
+      "platform": "ios",
       "size": "1024x1024"
     },
     {
-      "filename": "icon-dark.png",
-      "idiom": "iphone",
-      "scale": "1x",
-      "size": "1024x1024",
       "appearances": [
         {
           "appearance": "luminosity",
           "value": "dark"
         }
-      ]
+      ],
+      "filename": "icon-dark.png",
+      "idiom": "universal",
+      "platform": "ios",
+      "size": "1024x1024"
     },
     {
       "appearances": [
@@ -26,68 +26,8 @@
         }
       ],
       "filename": "icon-tinted.png",
-      "idiom": "iphone",
-      "scale": "1x",
-      "size": "1024x1024"
-    },
-    {
-      "filename": "icon-light.png",
-      "idiom": "ipad",
-      "scale": "1x",
-      "size": "1024x1024"
-    },
-    {
-      "filename": "icon-dark.png",
-      "idiom": "ipad",
-      "scale": "1x",
-      "size": "1024x1024",
-      "appearances": [
-        {
-          "appearance": "luminosity",
-          "value": "dark"
-        }
-      ]
-    },
-    {
-      "appearances": [
-        {
-          "appearance": "luminosity",
-          "value": "tinted"
-        }
-      ],
-      "filename": "icon-tinted.png",
-      "idiom": "ipad",
-      "scale": "1x",
-      "size": "1024x1024"
-    },
-    {
-      "filename": "icon-light.png",
-      "idiom": "ios-marketing",
-      "scale": "1x",
-      "size": "1024x1024"
-    },
-    {
-      "filename": "icon-dark.png",
-      "idiom": "ios-marketing",
-      "scale": "1x",
-      "size": "1024x1024",
-      "appearances": [
-        {
-          "appearance": "luminosity",
-          "value": "dark"
-        }
-      ]
-    },
-    {
-      "appearances": [
-        {
-          "appearance": "luminosity",
-          "value": "tinted"
-        }
-      ],
-      "filename": "icon-tinted.png",
-      "idiom": "ios-marketing",
-      "scale": "1x",
+      "idiom": "universal",
+      "platform": "ios",
       "size": "1024x1024"
     }
   ],
