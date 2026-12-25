@@ -26,12 +26,12 @@
       "category": "developer",
       "versions": [
         {
-          "version": "2.13.2",
+          "version": "2.13.3",
           "buildVersion": "1",
-          "date": "2026-12-25T10:20:49Z",
+          "date": "2026-12-25T10:26:05Z",
           "downloadURL": "https://github.com/iLuxb/Alxa/releases/latest/download/Alxa.ipa",
-          "size": 966212,
-          "localizedDescription": "恢复清晰深色桌面图标，自动适配系统浅色/深色模式。",
+          "size": 982483,
+          "localizedDescription": "修复 2.13.2 包内可执行文件名与 Info.plist 不一致（AltBridge → Alxa）导致文件不完整的问题；恢复清晰深色桌面图标，自动适配系统浅色/深色模式。",
           "beta": false
         }
       ],
@@ -40,11 +40,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/iLuxb/Alxa",
-      "version": "2.13.2",
-      "versionDate": "2026-12-25T10:20:49Z",
-      "versionDescription": "恢复清晰深色桌面图标，自动适配系统浅色/深色模式。",
+      "version": "2.13.3",
+      "versionDate": "2026-12-25T10:26:05Z",
+      "versionDescription": "修复 2.13.2 包内可执行文件名与 Info.plist 不一致（AltBridge → Alxa）导致文件不完整的问题；恢复清晰深色桌面图标，自动适配系统浅色/深色模式。",
       "downloadURL": "https://github.com/iLuxb/Alxa/releases/latest/download/Alxa.ipa",
-      "size": 966212
+      "size": 982483
     },
     {
       "name": "AlohaMusic",
