@@ -6,6 +6,8 @@
 #import "ABMarkdown.h"
 #import "ABUpdateMonitor.h"
 #import "ABTranslation.h"
+#import "ABStore.h"
+#import "ABLocalSource.h"
 #import <SafariServices/SafariServices.h>
 
 typedef NS_ENUM(NSInteger, ABDetailSection) {
@@ -1080,6 +1082,40 @@ typedef NS_ENUM(NSInteger, ABDetailSection) {
     [self presentViewController:alert animated:YES completion:nil];
 }
 
+/// 安装包变体选择：自动 / 锁定某个变体（派生 pattern 存本地，刷新生效）
+- (void)presentAssetSelection {
+    ABAppVersion *version = self.app.latestVersion;
+    NSString *patternKey = self.app.repositoryIdentifier ?: self.app.bundleIdentifier;
+    UIAlertController *sheet = [UIAlertController
+        alertControllerWithTitle:@"安装包选择"
+        message:@"锁定后每次更新都选同类变体；匹配不到时自动回退。"
+        preferredStyle:UIAlertControllerStyleActionSheet];
+    __weak typeof(self) weakSelf = self;
+    [sheet addAction:[UIAlertAction actionWithTitle:@"自动选择"
+        style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
+            [ABStore setAssetPattern:nil forKey:patternKey];
+            [ABLocalSource invalidateCache];
+            [weakSelf.tableView reloadData];
+        }]];
+    for (NSDictionary *asset in version.assets ?: @[]) {
+        NSString *name = asset[@"name"];
+        if (![name isKindOfClass:NSString.class]) continue;
+        [sheet addAction:[UIAlertAction actionWithTitle:name
+            style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
+                [ABStore setAssetPattern:
+                    [ABStore derivedAssetPatternForName:name] forKey:patternKey];
+                [ABLocalSource invalidateCache];
+                [weakSelf.tableView reloadData];
+            }]];
+    }
+    [sheet addAction:[UIAlertAction actionWithTitle:@"取消"
+        style:UIAlertActionStyleCancel handler:nil]];
+    sheet.popoverPresentationController.sourceView = self.view;
+    sheet.popoverPresentationController.sourceRect = CGRectMake(
+        CGRectGetMidX(self.view.bounds), CGRectGetMidY(self.view.bounds), 1, 1);
+    [self presentViewController:sheet animated:YES completion:nil];
+}
+
 /// 信息区（版本/大小/更新/来源在信息条，不在这里重复）：
 /// 有值才显示、没值隐藏整行（Allen 2026-12-20），不显示「—」占位；
 /// 开发者/类别已作为 hero 兜底副标题显示时不再重复。
@@ -1117,6 +1153,16 @@ typedef NS_ENUM(NSInteger, ABDetailSection) {
     }
     if (version.isBeta) {
         [rows addObject:@{@"title": @"版本类型", @"value": @"Beta 测试版"}];
+    }
+    // 安装包选择：多变体或已锁定时显示，点按切换锁定
+    NSString *patternKey = self.app.repositoryIdentifier ?: self.app.bundleIdentifier;
+    NSString *pattern = [ABStore assetPatternForKey:patternKey];
+    if (version.assets.count > 1 || pattern.length > 0) {
+        NSString *value = pattern.length > 0
+            ? [NSString stringWithFormat:@"已锁定 %@", pattern]
+            : @"自动选择";
+        [rows addObject:@{@"title": @"安装包选择", @"value": value,
+                          @"assetSelect": @YES}];
     }
     NSString *realBundleID = self.app.realBundleIdentifier;
     NSString *bundleValue;
@@ -1905,6 +1951,12 @@ typedef NS_ENUM(NSInteger, ABDetailSection) {
             row == (hasAbout ? 1 : 0)) {
             [self openURLString:[self validSourceURLString]];
         }
+        return;
+    }
+    if (section == ABDetailSectionInfo && row >= 0 &&
+        row < (NSInteger)[self infoRows].count &&
+        [[self infoRows][row][@"assetSelect"] boolValue]) {
+        [self presentAssetSelection];
         return;
     }
     if (section == ABDetailSectionMonitor && row >= 0 &&
