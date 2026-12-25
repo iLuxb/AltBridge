@@ -69,6 +69,45 @@ static NSString *const kPublishTokenAccount = @"publish-token";
     return value.length > 0 ? value : nil;
 }
 
++ (NSString *)assetPatternForKey:(NSString *)key {
+    if (key.length == 0) return nil;
+    NSDictionary *all = [NSUserDefaults.standardUserDefaults
+        dictionaryForKey:@"ab.assetPatterns"];
+    id value = all[key.lowercaseString];
+    return [value isKindOfClass:NSString.class] && [value length] > 0
+        ? value : nil;
+}
++ (void)setAssetPattern:(NSString *)pattern forKey:(NSString *)key {
+    if (key.length == 0) return;
+    NSMutableDictionary *all = [[NSUserDefaults.standardUserDefaults
+        dictionaryForKey:@"ab.assetPatterns"] mutableCopy]
+        ?: [NSMutableDictionary dictionary];
+    if (pattern.length > 0) all[key.lowercaseString] = pattern;
+    else [all removeObjectForKey:key.lowercaseString];
+    [NSUserDefaults.standardUserDefaults setObject:all
+                                            forKey:@"ab.assetPatterns"];
+}
++ (NSString *)derivedAssetPatternForName:(NSString *)name {
+    NSMutableString *out = [NSMutableString string];
+    BOOL inDigits = NO;
+    for (NSUInteger i = 0; i < name.length; i++) {
+        unichar c = [name characterAtIndex:i];
+        if (c >= '0' && c <= '9') {
+            if (!inDigits) [out appendString:@"*"];
+            inDigits = YES;
+        } else {
+            [out appendFormat:@"%C", c];
+            inDigits = NO;
+        }
+    }
+    return out;
+}
++ (BOOL)assetPattern:(NSString *)pattern matchesName:(NSString *)name {
+    if (pattern.length == 0 || name.length == 0) return NO;
+    NSPredicate *pred = [NSPredicate predicateWithFormat:@"SELF LIKE[c] %@", pattern];
+    return [pred evaluateWithObject:name];
+}
+
 + (NSString *)normalizedFeedURL:(NSString *)url {
     if (![url isKindOfClass:NSString.class]) return nil;
     NSString *value = [url stringByTrimmingCharactersInSet:
