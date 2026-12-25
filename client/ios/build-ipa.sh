@@ -64,6 +64,19 @@ if [ -n "${ACTOOL:-}" ]; then
   cp "$OUT_DIR"/assets/AppIcon*.png "$APP_DIR/" 2>/dev/null || true
 elif [ -f AltBridge/Assets.car ]; then
   cp AltBridge/Assets.car "$APP_DIR/"
+else
+  # 无 actool 时没有 Assets.car（深色变体只在资源目录里），给包内 Info.plist
+  # 补 CFBundleIconFiles 指向散文件图标兜底；源码 Info.plist 不写它，
+  # 否则 Xcode 构建时浅色散文件会盖住资源目录的深色/着色变体。
+  python3 - "$APP_DIR/Info.plist" <<'PYEOF'
+import plistlib, sys
+path = sys.argv[1]
+with open(path, 'rb') as f: info = plistlib.load(f)
+for key, files in (('CFBundleIcons', ['Icon-20','Icon-29','Icon-40','Icon-60']),
+                   ('CFBundleIcons~ipad', ['Icon-20','Icon-29','Icon-40','Icon-76','Icon-83.5'])):
+    info.setdefault(key, {}).setdefault('CFBundlePrimaryIcon', {})['CFBundleIconFiles'] = files
+with open(path, 'wb') as f: plistlib.dump(info, f)
+PYEOF
 fi
 # PkgInfo 让部分工具识别这是应用包
 printf 'APPL????' > "$APP_DIR/PkgInfo"
