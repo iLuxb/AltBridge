@@ -40,6 +40,21 @@ jobs:
           (cd build && zip -qry "Alxa.ipa" Payload)
           echo "IPA=Alxa.ipa" >> "$GITHUB_ENV"
 
+      - name: Verify dark icon variant in Assets.car
+        run: |
+          APP=$(find build/DerivedData -name "*.app" -path "*Release-iphoneos*" | head -1)
+          xcrun assetutil --info "$APP/Assets.car" > /tmp/assets.json
+          python3 - <<'PYEOF'
+          import json
+          entries = json.load(open('/tmp/assets.json'))
+          icons = [e for e in entries if e.get('Name') == 'AppIcon'] or entries
+          text = json.dumps(icons)
+          print('AppIcon renditions:', len(icons))
+          for e in icons: print({k: e.get(k) for k in ('Name','Appearance','Idiom','Scale','SizeOnDisk') if k in e})
+          assert 'Dark' in text, 'Assets.car has no dark AppIcon variant'
+          print('dark icon variant present')
+          PYEOF
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
