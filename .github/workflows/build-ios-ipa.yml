@@ -28,10 +28,12 @@ jobs:
 
       - name: Package IPA
         run: |
-          APP=$(find build/DerivedData -name "Alxa.app" -path "*Release-iphoneos*" | head -1)
+          APP=$(find build/DerivedData -name "*.app" -path "*Release-iphoneos*" | head -1)
+          echo "APP=$APP"
+          ls "$APP"
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" AltBridge/Info.plist)
           mkdir -p build/Payload
-          cp -R "$APP" build/Payload/
+          cp -R "$APP" build/Payload/Alxa.app
           (cd build && zip -qry "Alxa.ipa" Payload)
           echo "IPA=Alxa.ipa" >> "$GITHUB_ENV"
 
