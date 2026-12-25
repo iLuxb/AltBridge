@@ -172,6 +172,13 @@ static NSDate *ABParseDate(id value) {
     version.isBeta = ABBool(dict[@"beta"]) || ABBool(dict[@"prerelease"]) ||
                      ABBool(dict[@"isBeta"]);
     version.localizedDescription = ABTrimmedString(dict[@"localizedDescription"]);
+    id rawAssets = dict[@"_assets"] ?: dict[@"assets"];
+    if ([rawAssets isKindOfClass:NSArray.class]) {
+        NSMutableArray *assets = [NSMutableArray array];
+        for (id item in (NSArray *)rawAssets)
+            if ([item isKindOfClass:NSDictionary.class]) [assets addObject:item];
+        if (assets.count > 0) version.assets = assets;
+    }
     return version;
 }
 - (NSString *)displayVersion {
