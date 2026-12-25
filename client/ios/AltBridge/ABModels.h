@@ -28,6 +28,9 @@ NSString *ABCleanVersionString(NSString *_Nullable string);
 /// beta / prerelease 任一为真即测试版，展示徽标不丢
 @property (nonatomic, assign) BOOL isBeta;
 @property (nonatomic, copy, nullable) NSString *localizedDescription;
+/// 该 Release 的全部 IPA 变体 [{name,downloadURL,size,sha256}]（仓库应用才有，
+/// 资产变体锁定用；订阅源单资产为空）
+@property (nonatomic, strong, nullable) NSArray<NSDictionary *> *assets;
 + (instancetype)versionWithDictionary:(NSDictionary *)dict;
 /// 展示用版本号：marketingVersion 优先，其次 version（build 不同时附带）；
 /// 去掉重复的 v 前缀；都缺失时为「—」，不编造
