@@ -26,12 +26,12 @@
       "category": "developer",
       "versions": [
         {
-          "version": "2.13.3",
+          "version": "2.13.4",
           "buildVersion": "1",
-          "date": "2026-12-25T10:26:05Z",
+          "date": "2026-12-25T11:24:42Z",
           "downloadURL": "https://github.com/iLuxb/Alxa/releases/latest/download/Alxa.ipa",
-          "size": 982483,
-          "localizedDescription": "修复 2.13.2 包内可执行文件名与 Info.plist 不一致（AltBridge → Alxa）导致文件不完整的问题；恢复清晰深色桌面图标，自动适配系统浅色/深色模式。",
+          "size": 1019275,
+          "localizedDescription": "修复深色模式桌面图标：AppIcon 改为 Xcode 标准 universal 单尺寸格式，深色/着色变体真正编入 Assets.car；移除盖住资源目录的浅色散文件图标引用。",
           "beta": false
         }
       ],
@@ -40,11 +40,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/iLuxb/Alxa",
-      "version": "2.13.3",
-      "versionDate": "2026-12-25T10:26:05Z",
-      "versionDescription": "修复 2.13.2 包内可执行文件名与 Info.plist 不一致（AltBridge → Alxa）导致文件不完整的问题；恢复清晰深色桌面图标，自动适配系统浅色/深色模式。",
+      "version": "2.13.4",
+      "versionDate": "2026-12-25T11:24:42Z",
+      "versionDescription": "修复深色模式桌面图标：AppIcon 改为 Xcode 标准 universal 单尺寸格式，深色/着色变体真正编入 Assets.car；移除盖住资源目录的浅色散文件图标引用。",
       "downloadURL": "https://github.com/iLuxb/Alxa/releases/latest/download/Alxa.ipa",
-      "size": 982483
+      "size": 1019275
     },
     {
       "name": "AlohaMusic",
