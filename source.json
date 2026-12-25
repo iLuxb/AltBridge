@@ -26,12 +26,12 @@
       "category": "developer",
       "versions": [
         {
-          "version": "2.13.0",
+          "version": "2.13.1",
           "buildVersion": "1",
-          "date": "2026-12-25T07:43:41Z",
+          "date": "2026-12-25T09:55:19Z",
           "downloadURL": "https://github.com/iLuxb/Alxa/releases/latest/download/Alxa.ipa",
-          "size": 2220213,
-          "localizedDescription": "补齐插件核心迭代：\n- 多 forge 收录：Codeberg / Gitea / Forgejo 自建仓库（主页、Release、git@ 地址均可）\n- 资产变体锁定：详情「安装包选择」锁定同类变体，自动排除模拟器等非真机包\n- SHA-256 校验：带 digest 的资产下载后校验，不一致丢弃\n- IPA 预检：包内版本与标注不一致、解析失败、最低系统过高时弹窗确认，一致静默直通",
+          "size": 978260,
+          "localizedDescription": "修复桌面图标：移除不清晰的深色图标变体（源文件已从仓库删除），统一使用清晰的浅色图标。",
           "beta": false
         }
       ],
@@ -40,11 +40,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/iLuxb/Alxa",
-      "version": "2.13.0",
-      "versionDate": "2026-12-25T07:43:41Z",
-      "versionDescription": "补齐插件核心迭代：\n- 多 forge 收录：Codeberg / Gitea / Forgejo 自建仓库（主页、Release、git@ 地址均可）\n- 资产变体锁定：详情「安装包选择」锁定同类变体，自动排除模拟器等非真机包\n- SHA-256 校验：带 digest 的资产下载后校验，不一致丢弃\n- IPA 预检：包内版本与标注不一致、解析失败、最低系统过高时弹窗确认，一致静默直通",
+      "version": "2.13.1",
+      "versionDate": "2026-12-25T09:55:19Z",
+      "versionDescription": "修复桌面图标：移除不清晰的深色图标变体（源文件已从仓库删除），统一使用清晰的浅色图标。",
       "downloadURL": "https://github.com/iLuxb/Alxa/releases/latest/download/Alxa.ipa",
-      "size": 2220213
+      "size": 978260
     },
     {
       "name": "AlohaMusic",
