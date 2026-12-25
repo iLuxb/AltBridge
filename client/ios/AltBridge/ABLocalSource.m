@@ -809,6 +809,42 @@ static NSString *sLastNetworkFingerprint = nil;
     }
 }
 
+#pragma mark - Forge（Codeberg/Gitea/Forgejo 自建）
+
+/// 名单条目解析：GitHub 为 owner/repo；forge 为完整 https://host/owner/repo。
+/// 返回 {owner, repo, apiBase, webBase, isGitHub}，解析不出 nil。
++ (NSDictionary *_Nullable)repoParts:(NSString *)entry {
+    NSString *value = [entry stringByTrimmingCharactersInSet:
+        NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    if ([value containsString:@"://"]) {
+        NSURL *url = [NSURL URLWithString:value];
+        NSMutableArray *parts = [NSMutableArray array];
+        for (NSString *part in [url.path componentsSeparatedByString:@"/"])
+            if (part.length > 0) [parts addObject:part];
+        if (!url.host || parts.count < 2) return nil;
+        NSString *repo = parts[1];
+        if ([repo.lowercaseString hasSuffix:@".git"])
+            repo = [repo substringToIndex:repo.length - 4];
+        NSString *base = [NSString stringWithFormat:@"%@://%@%@",
+            url.scheme.lowercaseString, url.host.lowercaseString,
+            url.port ? [NSString stringWithFormat:@":%@", url.port] : @""];
+        BOOL isGitHub = [url.host.lowercaseString isEqualToString:@"github.com"] ||
+                        [url.host.lowercaseString isEqualToString:@"www.github.com"];
+        return @{@"owner": parts[0], @"repo": repo, @"isGitHub": @(isGitHub),
+                 @"apiBase": isGitHub
+                     ? [NSString stringWithFormat:@"https://api.github.com/repos/%@/%@", parts[0], repo]
+                     : [NSString stringWithFormat:@"%@/api/v1/repos/%@/%@", base, parts[0], repo],
+                 @"webBase": [NSString stringWithFormat:@"%@/%@/%@", base, parts[0], repo]};
+    }
+    NSArray *parts = [value componentsSeparatedByString:@"/"];
+    if (parts.count != 2 || [parts[0] length] == 0 || [parts[1] length] == 0)
+        return nil;
+    return @{@"owner": parts[0], @"repo": parts[1], @"isGitHub": @YES,
+             @"apiBase": [NSString stringWithFormat:
+                 @"https://api.github.com/repos/%@", value],
+             @"webBase": [NSString stringWithFormat:@"https://github.com/%@", value]};
+}
+
 #pragma mark - 验活
 
 + (void)validateRepo:(NSString *)repo
@@ -822,8 +858,15 @@ static NSString *sLastNetworkFingerprint = nil;
         dispatch_async(dispatch_get_main_queue(), ^{ completion(error); });
         return;
     }
-    NSString *url = [@"https://api.github.com/repos/" stringByAppendingString:normalized];
-    [self getJSON:url github:YES completion:^(id json, NSError *error) {
+    NSDictionary *parts = [self repoParts:normalized];
+    if (!parts) {
+        NSError *error = [self errorWithCode:-5
+            message:@"仓库地址无效，请填写 owner/repo 或 forge 仓库地址"];
+        dispatch_async(dispatch_get_main_queue(), ^{ completion(error); });
+        return;
+    }
+    [self getJSON:parts[@"apiBase"] github:[parts[@"isGitHub"] boolValue]
+       completion:^(id json, NSError *error) {
         NSError *result = error;
         if (!result && ![json isKindOfClass:NSDictionary.class]) {
             result = [self errorWithCode:-1 message:@"返回数据无法解析"];
@@ -1410,6 +1453,13 @@ static NSString *sLastNetworkFingerprint = nil;
 + (NSDictionary *_Nullable)bestIPAAssetIn:(NSArray *)assets
                                   repoName:(NSString *)repoName
                                    appName:(NSString *)appName {
+    return [self bestIPAAssetIn:assets repoName:repoName appName:appName
+                    patternKey:nil];
+}
++ (NSDictionary *_Nullable)bestIPAAssetIn:(NSArray *)assets
+                                  repoName:(NSString *)repoName
+                                   appName:(NSString *)appName
+                               patternKey:(NSString *_Nullable)patternKey {
     if (![assets isKindOfClass:NSArray.class]) return nil;
     NSString *repoKey = [self normalizedName:repoName];
     NSString *appKey = [self normalizedName:appName];
@@ -1420,9 +1470,25 @@ static NSString *sLastNetworkFingerprint = nil;
         if (![asset isKindOfClass:NSDictionary.class]) continue;
         NSString *name = [self stringValue:asset[@"name"]];
         if (![name.lowercaseString hasSuffix:@".ipa"]) continue;
+        NSString *lowerName = name.lowercaseString;
+        // 自动选择排除非真机变体（锁定 pattern 命中时不排除，用户说了算）
+        NSString *pattern = patternKey.length > 0
+            ? [ABStore assetPatternForKey:patternKey] : nil;
+        BOOL patternHit = pattern.length > 0 &&
+            [ABStore assetPattern:pattern matchesName:name];
+        if (!patternHit) {
+            BOOL excluded = NO;
+            for (NSString *bad in @[@"simulator", @"visionos", @"tvos",
+                                    @"watchos", @"macos", @"-mac.", @"_mac."])
+                if ([lowerName containsString:bad]) { excluded = YES; break; }
+            if (excluded) continue;
+        }
         NSString *baseKey = [self normalizedName:name.stringByDeletingPathExtension];
-        BOOL matches = (repoKey.length > 0 && [baseKey containsString:repoKey]) ||
-                       (appKey.length > 0 && [baseKey containsString:appKey]);
+        BOOL matches = patternHit ||
+            (repoKey.length > 0 && [baseKey containsString:repoKey]) ||
+            (appKey.length > 0 && [baseKey containsString:appKey]);
+        // 锁定命中时只在命中集合里选（最短名优先，普通包通常最短）
+        if (pattern.length > 0 && !patternHit && bestMatches) continue;
         long long size = ([asset[@"size"] isKindOfClass:NSNumber.class] ||
                           [asset[@"size"] isKindOfClass:NSString.class])
             ? [asset[@"size"] longLongValue] : 0;
@@ -1436,7 +1502,12 @@ static NSString *sLastNetworkFingerprint = nil;
 
 + (void)appForRepo:(NSString *)repo
         completion:(void (^)(NSDictionary *_Nullable app, NSError *_Nullable error))completion {
-    NSString *base = [@"https://api.github.com/repos/" stringByAppendingString:repo];
+    NSDictionary *repoParts = [self repoParts:repo] ?: @{};
+    BOOL isGitHub = [repoParts[@"isGitHub"] boolValue];
+    NSString *ownerRepo = [NSString stringWithFormat:@"%@/%@",
+        repoParts[@"owner"] ?: @"", repoParts[@"repo"] ?: repo.lastPathComponent ?: @""];
+    NSString *base = repoParts[@"apiBase"] ?:
+        [@"https://api.github.com/repos/" stringByAppendingString:repo];
     // 仓库信息走 7 天缓存（见 cachedRepoInfo），命中时每仓只剩
     // Release 一个请求；未命中与 Release 并行拉，都回来再拼装
     NSDictionary *cachedInfo = [self cachedRepoInfo:repo];
@@ -1456,7 +1527,7 @@ static NSString *sLastNetworkFingerprint = nil;
         }
         {
             NSString *appName = [self stringValue:info[@"name"]];
-            if (appName.length == 0) appName = repo.lastPathComponent ?: repo;
+            if (appName.length == 0) appName = ownerRepo.lastPathComponent ?: repo;
             NSMutableArray *versions = [NSMutableArray array];
             NSInteger formalCount = 0, prereleaseCount = 0;
             for (id rel in releases) {
@@ -1469,7 +1540,8 @@ static NSString *sLastNetworkFingerprint = nil;
                 id assets = rel[@"assets"];
                 NSDictionary *asset = [self
                     bestIPAAssetIn:[assets isKindOfClass:NSArray.class] ? assets : @[]
-                    repoName:repo.lastPathComponent ?: @"" appName:appName];
+                    repoName:ownerRepo.lastPathComponent ?: @"" appName:appName
+                    patternKey:ownerRepo];
                 if (!asset) continue;
                 NSString *tag = [self stringValue:rel[@"tag_name"]];
                 NSString *ver = ABCleanVersionString(tag);
@@ -1484,6 +1556,26 @@ static NSString *sLastNetworkFingerprint = nil;
                 } mutableCopy];
                 NSString *digest = [self stringValue:asset[@"digest"]];
                 if ([digest hasPrefix:@"sha256:"]) v[@"sha256"] = [digest substringFromIndex:7];
+                else if (digest.length == 64) v[@"sha256"] = digest.lowercaseString;
+                // 全部 IPA 变体（资产锁定选择用）
+                NSMutableArray *variants = [NSMutableArray array];
+                for (id item in [assets isKindOfClass:NSArray.class] ? assets : @[]) {
+                    if (![item isKindOfClass:NSDictionary.class]) continue;
+                    NSString *an = [self stringValue:item[@"name"]];
+                    if (![an.lowercaseString hasSuffix:@".ipa"]) continue;
+                    NSMutableDictionary *vd = [@{
+                        @"name": an,
+                        @"downloadURL": [self stringValue:item[@"browser_download_url"]],
+                        @"size": @(([item[@"size"] isKindOfClass:NSNumber.class] ||
+                                     [item[@"size"] isKindOfClass:NSString.class])
+                                    ? MAX([item[@"size"] longLongValue], 0) : 0),
+                    } mutableCopy];
+                    NSString *ad = [self stringValue:item[@"digest"]];
+                    if ([ad hasPrefix:@"sha256:"]) vd[@"sha256"] = [ad substringFromIndex:7];
+                    else if (ad.length == 64) vd[@"sha256"] = ad.lowercaseString;
+                    [variants addObject:vd];
+                }
+                if (variants.count > 1) v[@"_assets"] = variants;
                 [versions addObject:v];
             }
             // 无可用版本不再当失败：仍返回应用（versions 为空）并说明原因，
@@ -1496,7 +1588,7 @@ static NSString *sLastNetworkFingerprint = nil;
             }
             NSString *branch = [self stringValue:info[@"default_branch"]];
             if (branch.length == 0) branch = @"main";
-            NSString *owner = [repo componentsSeparatedByString:@"/"].firstObject ?: @"";
+            NSString *owner = repoParts[@"owner"] ?: @"";
             // 类别从仓库 topics 里挑第一个可映射的（发布时再归一八值枚举）
             NSString *category = nil;
             id topics = info[@"topics"];
@@ -1516,22 +1608,32 @@ static NSString *sLastNetworkFingerprint = nil;
                     break;
                 }
             }
-            [self iconForRepo:repo branch:branch completion:^(NSString *iconURL) {
+            void (^finishApp)(NSString *) = ^(NSString *iconURL) {
                 NSMutableDictionary *app = [@{
                     @"name": appName,
-                    @"bundleIdentifier": [NSString stringWithFormat:@"local.%@", repo],
+                    @"bundleIdentifier": [NSString stringWithFormat:@"local.%@", ownerRepo],
                     @"developerName": owner,
                     @"subtitle": [self stringValue:info[@"description"]],
                     @"localizedDescription": [self stringValue:info[@"description"]],
-                    @"iconURL": iconURL ?: [NSString stringWithFormat:
-                        @"https://github.com/%@.png?size=256", owner],
-                    @"sourceURL": [@"https://github.com/" stringByAppendingString:repo],
+                    @"iconURL": iconURL ?: (isGitHub
+                        ? [NSString stringWithFormat:
+                            @"https://github.com/%@.png?size=256", owner]
+                        : [self stringValue:info[@"owner"][@"avatar_url"]]),
+                    @"sourceURL": repoParts[@"webBase"] ?:
+                        [@"https://github.com/" stringByAppendingString:repo],
                     @"versions": versions,
                 } mutableCopy];
                 if (category) app[@"category"] = category;
                 if (emptyReason) app[@"_emptyReason"] = emptyReason;
                 completion(app, nil);
-            }];
+            };
+            if (isGitHub) {
+                [self iconForRepo:ownerRepo branch:branch
+                       completion:^(NSString *iconURL) { finishApp(iconURL); }];
+            } else {
+                // forge 无文件树图标搜索：用 owner 头像（info.owner.avatar_url）
+                finishApp(nil);
+            }
         }
     };
     void (^step)(void) = ^{
@@ -1540,7 +1642,7 @@ static NSString *sLastNetworkFingerprint = nil;
         if (done) assemble();
     };
     if (!cachedInfo) {
-        [self getJSON:base github:YES completion:^(id json, NSError *error) {
+        [self getJSON:base github:isGitHub completion:^(id json, NSError *error) {
             infoResult = json; infoError = error;
             if (!error) [self saveRepoInfo:json forRepo:repo];
             step();
@@ -1554,8 +1656,10 @@ static NSString *sLastNetworkFingerprint = nil;
     __block void (^fetchPage)(NSInteger) = nil;
     fetchPage = ^(NSInteger page) {
         NSString *url = [NSString stringWithFormat:
-            @"%@/releases?per_page=10&page=%ld", base, (long)page];
-        [self getJSON:url github:YES completion:^(id json, NSError *error) {
+            isGitHub ? @"%@/releases?per_page=10&page=%ld"
+                     : @"%@/releases?limit=10&page=%ld",
+            base, (long)page];
+        [self getJSON:url github:isGitHub completion:^(id json, NSError *error) {
             if (![json isKindOfClass:NSArray.class]) {
                 if (collected.count > 0) {
                     releasesResult = [collected copy];
