@@ -745,6 +745,23 @@ static NSArray *ABReposArray(id value) {
     NSString *value = [input stringByTrimmingCharactersInSet:
                        NSCharacterSet.whitespaceAndNewlineCharacterSet];
     if (value.length == 0) return nil;
+    // git@host:owner/repo(.git)（GitHub 与 forge 通用）
+    if ([value.lowercaseString hasPrefix:@"git@"] &&
+        [value containsString:@":"]) {
+        NSString *rest = [value substringFromIndex:4];
+        NSArray *hp = [rest componentsSeparatedByString:@":"];
+        if (hp.count == 2) {
+            NSString *host = [(NSString *)hp[0] lowercaseString];
+            NSString *path = hp[1];
+            if ([host isEqualToString:@"github.com"]) value = path;
+            else value = [NSString stringWithFormat:@"https://%@/%@", host, path];
+        }
+    }
+    // ssh://git@host/owner/repo(.git)
+    if ([value.lowercaseString hasPrefix:@"ssh://git@"]) {
+        value = [@"https://" stringByAppendingString:
+            [value substringFromIndex:@"ssh://git@".length]];
+    }
     value = [value stringByReplacingOccurrencesOfString:@"git@github.com:" withString:@""];
     for (NSString *prefix in @[@"https://", @"http://", @"ssh://"]) {
         if ([value.lowercaseString hasPrefix:prefix]) {
@@ -759,6 +776,27 @@ static NSArray *ABReposArray(id value) {
     }
     value = [[value componentsSeparatedByString:@"?"].firstObject
              componentsSeparatedByString:@"#"].firstObject;
+    // forge 完整地址：https://host/owner/repo[/releases|/src|...] -> 全 URL 入名单
+    {
+        NSArray *segs = [value componentsSeparatedByString:@"/"];
+        NSMutableArray *cleanSegs = [NSMutableArray array];
+        for (NSString *seg in segs) if (seg.length) [cleanSegs addObject:seg];
+        if (cleanSegs.count >= 3 &&
+            [cleanSegs[0] containsString:@"."] &&
+            ![[(NSString *)cleanSegs[0] lowercaseString] isEqualToString:@"github.com"]) {
+            NSString *host = [(NSString *)cleanSegs[0] lowercaseString];
+            NSString *owner = cleanSegs[1];
+            NSString *repo = cleanSegs[2];
+            if ([repo.lowercaseString hasSuffix:@".git"])
+                repo = [repo substringToIndex:repo.length - 4];
+            NSCharacterSet *allowed2 = [NSCharacterSet characterSetWithCharactersInString:
+                @"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-"];
+            if ([owner rangeOfCharacterFromSet:allowed2.invertedSet].location == NSNotFound &&
+                [repo rangeOfCharacterFromSet:allowed2.invertedSet].location == NSNotFound)
+                return [NSString stringWithFormat:@"https://%@/%@/%@", host, owner, repo];
+            return nil;
+        }
+    }
     NSArray<NSString *> *segments = [value componentsSeparatedByString:@"/"];
     NSMutableArray *clean = [NSMutableArray array];
     for (NSString *segment in segments) {
@@ -868,9 +906,9 @@ static NSArray *ABReposArray(id value) {
 
 - (void)addRepoFrom:(UIViewController *)from {
     ABFormField *field = [ABFormField fieldWithKey:@"repo" title:@"仓库"];
-    field.placeholder = @"owner/repo 或 GitHub 地址";
+    field.placeholder = @"owner/repo 或仓库地址";
     field.keyboardType = UIKeyboardTypeASCIICapable;
-    field.footer = @"填带 IPA 的 GitHub 仓库，直连 GitHub 把它的 Release 列进商店。也可以直接粘贴仓库主页地址。";
+    field.footer = @"填带 IPA 的仓库（GitHub / Codeberg / Gitea / Forgejo 自建均可），把它的 Release 列进商店。可粘贴仓库主页、Release 或 git 地址。";
     ABFormViewController *form = [ABFormViewController new];
     form.formTitle = @"添加仓库";
     form.saveTitle = @"添加";
@@ -1029,8 +1067,14 @@ static NSArray *ABReposArray(id value) {
         NSString *host = [NSURL URLWithString:line].host.lowercaseString;
         BOOL githubURL = [host isEqualToString:@"github.com"] ||
                          [host isEqualToString:@"www.github.com"];
-        if (feed && !githubURL) {
-            // 非 GitHub 的 http(s) 地址是订阅的源，别被 parseRepoInput 误认成仓库
+        BOOL knownForge = [@[@"codeberg.org", @"gitea.com", @"git.sr.ht"]
+            containsObject:host ?: @""];
+        BOOL forgeLike = knownForge ||
+            [line.lowercaseString containsString:@"/releases"] ||
+            [line.lowercaseString hasSuffix:@".git"] ||
+            [line.lowercaseString hasPrefix:@"git@"];
+        if (feed && !githubURL && !forgeLike) {
+            // 非 GitHub 的 http(s) 地址默认是订阅的源；已知 forge/release 形态算仓库
             if (![feeds containsObject:feed]) [feeds addObject:feed];
             continue;
         }
