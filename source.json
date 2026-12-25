@@ -26,12 +26,12 @@
       "category": "developer",
       "versions": [
         {
-          "version": "2.13.1",
+          "version": "2.13.2",
           "buildVersion": "1",
-          "date": "2026-12-25T09:55:19Z",
+          "date": "2026-12-25T10:20:49Z",
           "downloadURL": "https://github.com/iLuxb/Alxa/releases/latest/download/Alxa.ipa",
-          "size": 978260,
-          "localizedDescription": "修复桌面图标：移除不清晰的深色图标变体（源文件已从仓库删除），统一使用清晰的浅色图标。",
+          "size": 966212,
+          "localizedDescription": "恢复清晰深色桌面图标，自动适配系统浅色/深色模式。",
           "beta": false
         }
       ],
@@ -40,11 +40,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/iLuxb/Alxa",
-      "version": "2.13.1",
-      "versionDate": "2026-12-25T09:55:19Z",
-      "versionDescription": "修复桌面图标：移除不清晰的深色图标变体（源文件已从仓库删除），统一使用清晰的浅色图标。",
+      "version": "2.13.2",
+      "versionDate": "2026-12-25T10:20:49Z",
+      "versionDescription": "恢复清晰深色桌面图标，自动适配系统浅色/深色模式。",
       "downloadURL": "https://github.com/iLuxb/Alxa/releases/latest/download/Alxa.ipa",
-      "size": 978260
+      "size": 966212
     },
     {
       "name": "AlohaMusic",
