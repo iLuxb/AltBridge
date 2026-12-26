@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.oilycn/gnoix",
     "com.imxieyi.andarium",
     "local.pxx917144686/app",
-    "local.resistanceto/miniwatts",
-    "local.sngxpro3/getipa"
+    "local.resistanceto/miniwatts"
   ],
   "apps": [
     {
@@ -3415,6 +3415,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.3.41",
+          "buildVersion": "1",
+          "date": "2026-12-26T00:58:43Z",
+          "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.41/Gnoix_v1.3.41.ipa",
+          "size": 19166797,
+          "sha256": "46a54d414d75484ffaf8c2891cc057d58f4e651023e389d73b4e44cec1433b2e",
+          "localizedDescription": "• 适配 Apple 最新登录认证变动，修复登录报错 -20970 与 -29004 新设备身份拒签，增强端内 Anisette 瞬断重连\n• 重做 Apple ID 登录与双重认证界面：实时展示登录与身份匹配进度，登录中自动收起键盘\n• 新增单开模式内置真 JIT 支持，并优化宿主与插件首次切换流畅度\n• 优化双协议配对异常与 InvalidHostID 处理，减少无效重签并自动清理失效半边凭证\n• 精准对齐系统设置存储空间统计口径",
+          "beta": false
+        },
+        {
           "version": "1.3.40",
           "buildVersion": "1",
           "date": "2026-12-24T04:27:40Z",
@@ -3530,11 +3540,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/oilycn/gnoix",
-      "version": "1.3.40",
-      "versionDate": "2026-12-24T04:27:40Z",
-      "versionDescription": "• 修复宿主自更新覆盖安装等待：旧进程退后台后主动退出，触发系统立即安装\n• 修复 iOS 27 端内免电脑配对凭证持久化；Lockdown 与 RemotePairing 同设备自动合并双协议，单协议失效自动回退\n• 按配对凭证类型判定盾牌与通道状态：RemotePairing 必须开启本地回环 VPN，Lockdown 支持 Wi‑Fi 免 VPN 直连，并重做「本机通道」界面\n• 对齐系统设置存储统计口径并单独展示 App Group 共享容器；优化底部导航图标、标题与交互\n• 合并安装稳定性修复：installation_proxy 错误二次释放、活跃安装保护、InvalidHostID 状态保持、IPA 图标解析、安装前 InfoPlist.strings 改名；帮助页 GnoixPair 更新至 v1.0.2",
-      "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.40/Gnoix_v1.3.40.ipa",
-      "size": 18978288
+      "version": "1.3.41",
+      "versionDate": "2026-12-26T00:58:43Z",
+      "versionDescription": "• 适配 Apple 最新登录认证变动，修复登录报错 -20970 与 -29004 新设备身份拒签，增强端内 Anisette 瞬断重连\n• 重做 Apple ID 登录与双重认证界面：实时展示登录与身份匹配进度，登录中自动收起键盘\n• 新增单开模式内置真 JIT 支持，并优化宿主与插件首次切换流畅度\n• 优化双协议配对异常与 InvalidHostID 处理，减少无效重签并自动清理失效半边凭证\n• 精准对齐系统设置存储空间统计口径",
+      "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.41/Gnoix_v1.3.41.ipa",
+      "size": 19166797
     },
     {
       "name": "GestaltX",
