@@ -201,6 +201,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "3.3.4",
+          "buildVersion": "1",
+          "date": "2026-12-26T09:57:05Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.4/APP_3.3.4.ipa",
+          "size": 70370411,
+          "sha256": "968ca5f93147fcc0047269d183a14772ee160ed0404401cf0b198c3fd2f901f8",
+          "localizedDescription": "```js\r\n\r\n1.改进：TF页的ipa下载器，从 Swift 改成 Rust\r\n\r\n```",
+          "beta": false
+        },
+        {
           "version": "3.3.3",
           "buildVersion": "1",
           "date": "2026-12-26T07:32:44Z",
@@ -489,16 +499,6 @@
           "sha256": "8501c707e12d6db13298e6c4eece6b334b5f1286569d75c0c0cc276291dcee0f",
           "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.修改：iOS17.4 -> iOS16.4\r\n\r\n```\r\n<img width=\"998\" height=\"784\" alt=\"image\" src=\"https://github.com/user-attachments/assets/534b9701-b8a9-438e-8bf4-43a3e5a4aa4e\" />",
           "beta": false
-        },
-        {
-          "version": "3.0.4",
-          "buildVersion": "1",
-          "date": "2026-12-01T16:22:11Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.4/APP_3.0.4.ipa",
-          "size": 73321393,
-          "sha256": "d0f679982447a06499b439d670df6641fa17f62dd71923732a62c441eeb73aa9",
-          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.解决：打开HDR，ipa预览图正常；关闭HDR，预览图图片倒了。\r\n2.新增：设置页-字体-系统字体\r\n\r\n```",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -506,11 +506,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pxx917144686/app",
-      "version": "3.3.3",
-      "versionDate": "2026-12-26T07:32:44Z",
-      "versionDescription": "```js\r\n\r\n1.改进：下架应用 图标显示\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/588a1955-d2ce-45a6-a906-49d069d3b5fc\" />\r\n<img width=\"1320\" height=\"2368\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bba25b82-6919-4f66-8f4a-b4a50a66d844\" />",
-      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.3/APP_3.3.3.ipa",
-      "size": 70289665
+      "version": "3.3.4",
+      "versionDate": "2026-12-26T09:57:05Z",
+      "versionDescription": "```js\r\n\r\n1.改进：TF页的ipa下载器，从 Swift 改成 Rust\r\n\r\n```",
+      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.4/APP_3.3.4.ipa",
+      "size": 70370411
     },
     {
       "name": "AirBeep",
