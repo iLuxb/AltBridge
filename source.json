@@ -9,9 +9,9 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.pxx917144686/app",
     "local.oilycn/gnoix",
     "com.imxieyi.andarium",
-    "local.pxx917144686/app",
     "local.resistanceto/miniwatts"
   ],
   "apps": [
@@ -201,13 +201,23 @@
       "category": "other",
       "versions": [
         {
+          "version": "3.3.3",
+          "buildVersion": "1",
+          "date": "2026-12-26T07:32:44Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.3/APP_3.3.3.ipa",
+          "size": 70289665,
+          "sha256": "b79bb72dc5c48304926d409e1faf2e671ce3d34731fe3daa34a6b92654199481",
+          "localizedDescription": "```js\r\n\r\n1.改进：下架应用 图标显示\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/588a1955-d2ce-45a6-a906-49d069d3b5fc\" />\r\n<img width=\"1320\" height=\"2368\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bba25b82-6919-4f66-8f4a-b4a50a66d844\" />",
+          "beta": false
+        },
+        {
           "version": "3.3.2",
           "buildVersion": "1",
           "date": "2026-12-25T17:39:02Z",
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.2/APP_3.3.2.ipa",
           "size": 70257601,
           "sha256": "b6b836bddc39eaa5e49d7bbf17809cc2d360bd35eb41e31341634b144a8f3bc9",
-          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"382\" height=\"728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/eaf27ff3-bed3-4ba6-a253-744bfa00250c\" />",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c1215a7c-89b2-4945-bced-50abc9ba5025\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9f724790-6c0f-43be-b5d6-fa94ec311e5b\" />\r\n\r\n\r\n<img width=\"382\" height=\"728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/eaf27ff3-bed3-4ba6-a253-744bfa00250c\" />",
           "beta": false
         },
         {
@@ -489,16 +499,6 @@
           "sha256": "d0f679982447a06499b439d670df6641fa17f62dd71923732a62c441eeb73aa9",
           "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.解决：打开HDR，ipa预览图正常；关闭HDR，预览图图片倒了。\r\n2.新增：设置页-字体-系统字体\r\n\r\n```",
           "beta": false
-        },
-        {
-          "version": "3.0.3",
-          "buildVersion": "1",
-          "date": "2026-12-01T15:40:27Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.3/APP_3.0.3.ipa",
-          "size": 73328176,
-          "sha256": "00f43e588f2c630f33e1f4c7111d3fa6a32237110d7a093d92bad2c3e0ac3f3a",
-          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：删除一些代码，解决掉帧问题\r\n\r\n```",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -506,11 +506,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pxx917144686/app",
-      "version": "3.3.2",
-      "versionDate": "2026-12-25T17:39:02Z",
-      "versionDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"382\" height=\"728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/eaf27ff3-bed3-4ba6-a253-744bfa00250c\" />",
-      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.2/APP_3.3.2.ipa",
-      "size": 70257601
+      "version": "3.3.3",
+      "versionDate": "2026-12-26T07:32:44Z",
+      "versionDescription": "```js\r\n\r\n1.改进：下架应用 图标显示\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/588a1955-d2ce-45a6-a906-49d069d3b5fc\" />\r\n<img width=\"1320\" height=\"2368\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bba25b82-6919-4f66-8f4a-b4a50a66d844\" />",
+      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.3/APP_3.3.3.ipa",
+      "size": 70289665
     },
     {
       "name": "AirBeep",
